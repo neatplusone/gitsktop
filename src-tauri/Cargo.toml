@@ -1,6 +1,6 @@
 [package]
 name = "gitsktop"
-version = "0.1.40"
+version = "0.1.41"
 description = "Vendor-neutral, cross-platform git desktop client"
 authors = ["neat8 | neatplusone"]
 license = "MIT"

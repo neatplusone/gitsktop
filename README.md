@@ -9,6 +9,9 @@ host.
 
 ▶ [Watch the walkthrough](https://vidd.la/v/b1Jlorijo6)
 
+**Download:** installers for Linux (`.deb`, `.rpm`, `.AppImage`) and Windows are on the
+[releases page](https://github.com/neatplusone/gitsktop/releases).
+
 Built with Tauri 2 (Rust), React 19 and TypeScript. The git engine is the system `git` command
 line, with no libgit2, so every operation uses your installed hooks, credential helpers,
 ssh-agent and signing setup.

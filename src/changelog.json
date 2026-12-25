@@ -1,5 +1,14 @@
 [
   {
+    "version": "0.1.41",
+    "date": "2026-12-25",
+    "notes": [
+      "Newer OpenSSH's question about an unknown server is recognised again, so the trust-this-host dialog shows",
+      "A push that newer git-lfs refuses for a bad sign-in shows the sign-in banner",
+      "Help → Report an issue opens the project's GitHub page"
+    ]
+  },
+  {
     "version": "0.1.40",
     "date": "2026-12-25",
     "notes": [
