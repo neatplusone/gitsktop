@@ -1,0 +1,205 @@
+.popover {
+  position: fixed;
+  width: 320px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  z-index: 2000;
+  /* Opens below its trigger; with the folder field it can outgrow a short
+     window, so it scrolls rather than running off the bottom. The cap is set
+     inline, because it depends on where the trigger is. */
+  overflow-y: auto;
+}
+
+.preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.previewAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.previewLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.previewMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.previewName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.previewHint {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldLabel {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.input {
+  font-size: 12px;
+  padding: 6px 10px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.swatch,
+.customSwatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.swatch:disabled,
+.customSwatch:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.swatchActive {
+  border-color: var(--text);
+}
+
+.customSwatch {
+  border: 2px dashed var(--border);
+  overflow: hidden;
+}
+
+.customSwatch.swatchActive {
+  border-style: solid;
+  border-color: var(--text);
+}
+
+.logoRow {
+  display: flex;
+  gap: 6px;
+}
+
+.logoBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text);
+}
+
+.logoBtn:hover:not(:disabled) {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+
+.logoBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.logoBtnDanger {
+  color: var(--danger);
+}
+
+.logoBtnDanger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: var(--danger);
+}
+
+.hint {
+  margin: 0;
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.error {
+  font-size: 11px;
+  color: var(--danger);
+  padding: 6px 8px;
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--danger) 8%, transparent);
+}
+
+/* Inline validation under a field. Lighter than `.error`, which is a boxed
+ * panel for a failed backend call — a typo in a template does not warrant the
+ * same weight as "the rename didn't save". */
+.fieldError {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--danger);
+}

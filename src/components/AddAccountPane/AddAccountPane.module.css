@@ -1,0 +1,168 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sectionHint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--space-3) var(--space-3);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 80ms ease, background 80ms ease;
+}
+
+.tile:hover {
+  border-color: var(--text-muted);
+  background: var(--bg);
+}
+
+.tileActive {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.tileName {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.tileSub {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.popoverWrap {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  overflow: hidden;
+}
+
+.popoverHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px;
+  background: var(--accent-bg);
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.popoverClose {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.popoverClose:hover {
+  color: var(--text);
+}
+
+.popoverActions {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2);
+  gap: 2px;
+}
+
+.popoverHostRow {
+  padding: 6px 4px;
+}
+
+.popoverInput {
+  width: 100%;
+  font-size: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+.popoverInput:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.popoverItem {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.popoverItem:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--border);
+}
+
+.popoverItemPrimary {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.popoverItem:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.popoverDivider {
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-1) 4px;
+}

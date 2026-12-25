@@ -1,0 +1,202 @@
+.pane {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--bg);
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-align: center;
+  padding: var(--space-8);
+  gap: var(--space-3);
+}
+
+.empty h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.empty p {
+  margin: 0;
+  font-size: 13px;
+  max-width: 480px;
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Suggested-action cards on the clean-tree pane: prominent Pull / Push /
+ * Publish / Open-in-editor nudges. */
+.suggestCards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  max-width: 560px;
+}
+
+.suggestCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 200px;
+  flex: 1 1 200px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+}
+
+.suggestCard:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.suggestCard:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.suggestCardTitle {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.suggestCardDetail {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.subtle {
+  margin: var(--space-3) 0 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.textLink {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.textLink:hover {
+  color: var(--add-fg);
+}
+
+.textLink:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.actionsStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  min-width: 280px;
+}
+
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+}
+
+.actionCard:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.actionCard:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.actionCardTitle {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actionCardSubtitle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.diffHeader {
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.diffPath {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.diffSubtle {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btnPrimary:hover {
+  background: var(--add-fg);
+  border-color: var(--add-fg);
+  color: #fff;
+}

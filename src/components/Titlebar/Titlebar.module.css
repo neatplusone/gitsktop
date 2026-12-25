@@ -1,0 +1,184 @@
+.titlebar {
+  height: var(--titlebar-h);
+  display: flex;
+  align-items: stretch;
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--border);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3) 0 var(--space-4);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.menus {
+  display: flex;
+  align-items: stretch;
+}
+
+.menuBtn {
+  padding: 0 var(--space-3);
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.menuBtn:hover,
+.menuOpen {
+  background: var(--border);
+}
+
+.menuPopover {
+  position: fixed;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  min-width: 220px;
+  z-index: 2000;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.menuItem:hover:not(:disabled),
+.menuItem:focus-visible {
+  background: var(--accent-bg);
+}
+
+.menuItem:disabled {
+  color: var(--text-subtle);
+  cursor: not-allowed;
+}
+
+.menuShortcut {
+  font-size: 10px;
+  color: var(--text-subtle);
+  margin-left: var(--space-4);
+}
+
+.menuSeparator {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.dragRegion {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.dragRegion:active {
+  cursor: grabbing;
+}
+
+/* Centred in the drag strip, with enough of the strip left either side to
+ * drag the window by. Looks like a field so it reads as "type here". */
+.searchBtn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: min(320px, 60%);
+  min-width: 0;
+  height: 26px;
+  padding: 0 var(--space-2);
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.searchBtn:hover {
+  color: var(--text);
+  border-color: var(--text-subtle);
+}
+
+.searchLabel {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchKbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 4px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* Narrow window: the menus need the room, so shrink to the icon. */
+@media (max-width: 700px) {
+  .searchBtn {
+    width: auto;
+  }
+  .searchLabel,
+  .searchKbd {
+    display: none;
+  }
+}
+
+.windowButtons {
+  display: flex;
+  align-items: stretch;
+}
+
+.windowBtn {
+  width: 44px;
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.windowBtn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+
+.windowBtnClose:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.windowBtn svg {
+  width: 12px;
+  height: 12px;
+  display: block;
+}

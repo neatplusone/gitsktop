@@ -1,0 +1,55 @@
+/* Amber like ConflictOperationBanner — an unresolved state, not a failure. */
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--warn, #d4943c);
+  background: var(--warn-bg, var(--bg-sunken));
+  color: var(--text);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.label code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid var(--warn, #d4943c);
+  color: var(--text);
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--warn, #d4943c);
+  color: #fff;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-subtle, var(--text));
+}

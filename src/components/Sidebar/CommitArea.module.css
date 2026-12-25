@@ -1,0 +1,322 @@
+.root {
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.commitBlock {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.avatarBtn {
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-top: 1px;
+}
+
+.avatarBtn:hover {
+  filter: brightness(1.05);
+}
+
+/* Hover ring to telegraph that the avatar is interactive. */
+.avatarBtn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px dashed transparent;
+  transition: border-color 0.12s ease;
+  pointer-events: none;
+}
+
+.avatarBtn:hover::before {
+  border-color: var(--text-muted);
+}
+
+/* Persistent dropdown indicator at bottom-right. The user mentioned the
+ * avatar trigger wasn't discoverable as a dropdown — this is the visual
+ * cue. Doubles as the override marker by shifting colour. */
+.avatarIndicator {
+  position: absolute;
+  bottom: -3px;
+  right: -3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  border: 2px solid var(--bg-elev);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.avatarBtn:hover .avatarIndicator {
+  background: var(--text);
+}
+
+.avatarIndicatorOverride {
+  background: var(--warn) !important;
+}
+
+/* Persistent per-repo override (vs the amber one-time override) — accent dot. */
+.avatarIndicatorRepo {
+  background: var(--accent) !important;
+}
+
+.avatarIndicator svg {
+  width: 8px;
+  height: 8px;
+  display: block;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.summary {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 8px;
+  font-family: inherit;
+  width: 100%;
+}
+
+.description {
+  font-size: 11px;
+  padding: 6px 8px;
+  font-family: inherit;
+  min-height: 50px;
+  max-height: 160px;
+  resize: vertical;
+  width: 100%;
+}
+
+.coauthorsToggle {
+  font-size: 11px;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.coauthorsToggle:hover {
+  text-decoration: underline;
+}
+
+.summaryRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.summaryCount {
+  font-size: 10px;
+  color: var(--text-subtle);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+
+.summaryCountWarn {
+  color: var(--warn);
+}
+
+.identityLine {
+  font-size: 10px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identityWarn {
+  color: var(--warn);
+}
+
+.identityOverride {
+  color: var(--warn);
+  font-weight: 500;
+}
+
+/* Persistent per-repo override prefix on the identity line (accent, not amber
+   — amber is reserved for the ephemeral one-time override). */
+.identityRepo {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.button {
+  width: 100%;
+  padding: var(--space-2);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: #fff;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--add-fg);
+  border-color: var(--add-fg);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  background: var(--bg-sunken);
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.undoBlock {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 8px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.undoInfo {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.undoAgo {
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.undoSummary {
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.undoBtn {
+  font-size: 11px;
+  padding: 3px 10px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.undoBtn:hover:not(:disabled) {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+
+.undoBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ── Amend mode ──────────────────────────────────────────────────────── */
+
+.amendBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-2);
+  font-size: 11px;
+  line-height: 1.45;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.amendText {
+  flex: 1;
+  min-width: 0;
+}
+
+.amendText code {
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.amendWarn {
+  margin-top: 4px;
+  color: var(--warn, #c9821b);
+}
+
+.emojiList {
+  position: fixed;
+  z-index: 50;
+  min-width: 200px;
+  max-width: 320px;
+  padding: var(--space-1);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-size: 12px;
+}
+
+.emojiItem {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.emojiItemActive {
+  background: var(--accent-bg);
+}
+
+.linkButton {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}

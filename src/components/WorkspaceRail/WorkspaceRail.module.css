@@ -1,0 +1,128 @@
+.rail {
+  width: var(--rail-w);
+  background: var(--bg-sunken);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-2) 0;
+  gap: var(--space-2);
+  overflow-y: auto;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  border: 2px solid transparent;
+  flex-shrink: 0;
+  user-select: none;
+  position: relative;
+  transition: transform 0.08s ease, border-color 0.12s ease;
+}
+
+/* Drag-to-reorder insertion indicators. The button is a "drop target" for
+ * its own kind of drag; we paint a horizontal line above (before) or
+ * below (after) it to telegraph where the dragged workspace will land. */
+.icon[data-reorder-before="true"]::before,
+.icon[data-reorder-after="true"]::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.icon[data-reorder-before="true"]::before {
+  top: -5px;
+}
+
+.icon[data-reorder-after="true"]::after {
+  bottom: -5px;
+}
+
+.icon:hover {
+  transform: scale(1.05);
+}
+
+.iconActive {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1px var(--bg-sunken);
+}
+
+/* Drop-target feedback must not change geometry. A transform: scale() here
+ * grew the icon under the cursor and overlapped its neighbours, which fired
+ * a dragenter/dragleave storm between adjacent icons and made the highlight
+ * strobe. Outline + shadow paint outside the layout box, so the hit-testing
+ * rects stay put for the whole drag. */
+.iconDropTarget {
+  outline: 2px dashed var(--text);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--text) 22%, transparent);
+}
+
+/* Bulk operation in flight (e.g. Fetch all repos). Dim the icon and pulse
+ * its border so the user can see which workspace is mid-flight without
+ * a separate toast surface. */
+.iconBusy {
+  opacity: 0.65;
+  animation: railIconBusyPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes railIconBusyPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--accent);
+  }
+  50% {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 50%, transparent);
+  }
+}
+
+/* Workspace logos render inside the colour-tinted 32×32 button. `contain`
+ * preserves aspect ratio (rectangular Firefox-style logos don't get
+ * squashed) while the underlying `background: w.color` still shows
+ * through transparent pixels of PNG/SVG logos. */
+.iconImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+}
+
+.divider {
+  width: 24px;
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-1) 0;
+  flex-shrink: 0;
+}
+
+.addBtn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.addBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

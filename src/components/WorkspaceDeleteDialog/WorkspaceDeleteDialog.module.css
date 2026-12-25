@@ -1,0 +1,224 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1600;
+}
+
+.modal {
+  width: 580px;
+  max-width: 92vw;
+  max-height: 86vh;
+  background: var(--bg-elev);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 2px solid var(--danger);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  padding: var(--space-4) var(--space-5);
+  background: var(--danger-bg);
+  border-bottom: 1px solid var(--danger);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--danger);
+}
+
+.body {
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.prompt {
+  font-size: 13px;
+  margin: 0;
+}
+
+.workspaceName {
+  font-weight: 600;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.summaryHint {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.masterLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  font-size: 12px;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.masterLabel input[type="checkbox"] {
+  cursor: pointer;
+}
+
+.masterLabel input[type="checkbox"]:disabled {
+  cursor: not-allowed;
+}
+
+.repoList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px;
+}
+
+.repoRow {
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  background: var(--bg-elev);
+  border: 1px solid transparent;
+}
+
+.repoRow:hover:not(.repoRowShared) {
+  border-color: var(--border);
+}
+
+.repoRowShared {
+  opacity: 0.85;
+  background: var(--bg-elev);
+  border: 1px dashed var(--border);
+}
+
+.repoLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.repoRowShared .repoLabel {
+  cursor: not-allowed;
+}
+
+.repoLabel input[type="checkbox"] {
+  margin-top: 3px;
+  cursor: pointer;
+}
+
+.repoRowShared .repoLabel input[type="checkbox"] {
+  cursor: not-allowed;
+}
+
+.repoMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.repoName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.repoPath {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.repoShared {
+  font-size: 11px;
+  color: var(--warn);
+  margin-top: 2px;
+}
+
+.error {
+  background: var(--danger);
+  color: #fff;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-sunken);
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btnCancel {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btnConfirm {
+  background: var(--danger);
+  border: 1px solid var(--danger);
+  color: #fff;
+}
+
+.btnConfirm:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btnConfirm:disabled,
+.btnCancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

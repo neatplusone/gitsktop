@@ -1,0 +1,11 @@
+# Workaround for webkit2gtk compositor issues on Linux VMs (VirtualBox VMSVGA + 3D
+# acceleration, some VMware/SVGA configs, and assorted older Mesa drivers). The
+# webview otherwise renders into its texture buffer but never blits frames to the
+# X11 window, so the user sees a white/blank window even though the DOM is correct.
+#
+# These env vars are harmless on bare metal and on non-Linux platforms (macOS and
+# Windows use WKWebView and WebView2 respectively and ignore them). Cargo applies
+# them to processes it spawns (including `cargo run` via `tauri dev`).
+[env]
+WEBKIT_DISABLE_DMABUF_RENDERER = "1"
+WEBKIT_DISABLE_COMPOSITING_MODE = "1"

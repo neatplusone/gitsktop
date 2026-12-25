@@ -1,0 +1,84 @@
+.menu {
+  position: fixed;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 4px;
+  min-width: 200px;
+  z-index: 2000;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 10px;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.item:hover:not(:disabled) {
+  background: var(--accent-bg);
+}
+
+.itemDanger:hover:not(:disabled) {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.item:disabled {
+  color: var(--text-subtle);
+  cursor: not-allowed;
+}
+
+.shortcut {
+  font-size: 10px;
+  color: var(--text-subtle);
+  margin-left: var(--space-4);
+}
+
+.chevron {
+  font-size: 10px;
+  color: var(--text-subtle);
+  margin-left: var(--space-4);
+  line-height: 1;
+}
+
+.hasSubmenu:hover:not(:disabled) .chevron {
+  color: var(--text);
+}
+
+.separator {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+.swatchRow {
+  display: flex;
+  gap: 4px;
+  padding: 6px 10px;
+}
+
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.swatch:hover {
+  border-color: var(--text);
+}
+
+.swatchActive {
+  border-color: var(--text);
+}

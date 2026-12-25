@@ -1,0 +1,307 @@
+/* Shared styles for the three multi-commit dialogs: Cherry-pick, Squash,
+ * Reorder. Modeled on ForceRevertDialog — destructive primary action, red
+ * trim, but lighter touch since these aren't always destructive. The
+ * Cherry-pick dialog uses the neutral primary; Squash + Reorder use the
+ * warn-trim variant to flag the history rewrite. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1600;
+}
+
+.modal {
+  width: 560px;
+  max-width: 92vw;
+  max-height: 86vh;
+  background: var(--bg-elev);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalWarn {
+  border: 2px solid var(--warn);
+}
+
+.header {
+  padding: var(--space-4) var(--space-5);
+  background: var(--bg-sunken);
+  border-bottom: 1px solid var(--border);
+}
+
+.headerWarn {
+  background: var(--warn-bg);
+  border-bottom: 1px solid var(--warn);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.titleWarn {
+  color: var(--warn);
+}
+
+.subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: var(--space-1);
+}
+
+.body {
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 120px;
+}
+
+.sectionLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Commit list */
+
+.commitList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 240px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  background: var(--bg-sunken);
+}
+
+.commitRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: var(--space-3);
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.commitRow:hover {
+  background: var(--bg-elev);
+}
+
+.commitTarget {
+  background: var(--bg-elev);
+  border: 1px dashed var(--warn);
+}
+
+.commitMsg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commitSha {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.commitOrder {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-subtle);
+  width: 18px;
+  text-align: right;
+}
+
+.moveButtons {
+  display: flex;
+  gap: 2px;
+}
+
+.moveBtn {
+  padding: 2px 6px;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text);
+  line-height: 1;
+}
+
+.moveBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.moveBtn:hover:not(:disabled) {
+  background: var(--bg);
+}
+
+/* Branch picker (cherry-pick) */
+
+.branchPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 200px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+}
+
+.branchOption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.branchOption:last-child {
+  border-bottom: none;
+}
+
+.branchOption:hover {
+  background: var(--bg-elev);
+}
+
+.branchOptionSelected {
+  background: var(--accent-bg);
+  color: var(--accent);
+}
+
+.branchName {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.branchTag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.branchFilter {
+  margin-bottom: var(--space-2);
+}
+
+/* Message textarea (squash) */
+
+.msgInput {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text);
+}
+
+.input {
+  width: 100%;
+  padding: 6px 8px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elev);
+  color: var(--text);
+}
+
+.warning {
+  font-size: 11px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--warn-bg);
+  border: 1px solid var(--warn);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.error {
+  background: var(--danger);
+  color: #fff;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-sunken);
+  border-top: 1px solid var(--border);
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btnCancel {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+}
+
+.btnWarn {
+  background: var(--warn);
+  border: 1px solid var(--warn);
+  color: #fff;
+}
+
+.btnPrimary:hover:not(:disabled),
+.btnWarn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btnPrimary:disabled,
+.btnWarn:disabled,
+.btnCancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

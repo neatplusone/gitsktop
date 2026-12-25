@@ -1,0 +1,89 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.summary {
+  font-size: 12px;
+  color: var(--text);
+}
+
+/* The headline reads like a call-to-action ("Sign in to … to retry"), so make
+   the "Sign in to <host>" part an actual control that fires the fastest
+   available sign-in method — otherwise users hunt for a button that the
+   sentence implied was right there. */
+.cta {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.cta:hover {
+  text-decoration: none;
+}
+
+.cta .host {
+  color: inherit;
+}
+
+.host {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.divider {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--add-fg);
+  border-color: var(--add-fg);
+}
+
+.empty {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.empty code {
+  font-family: var(--font-mono);
+  background: var(--bg-sunken);
+  padding: 0 4px;
+  border-radius: 3px;
+}

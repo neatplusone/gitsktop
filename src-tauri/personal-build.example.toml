@@ -1,0 +1,46 @@
+# personal-build.example.toml
+#
+# Bakes default provider profiles + OAuth client_ids (and, for confidential
+# apps, client_secrets) into a "personal build" of Gitsktop. Copy this file to
+# `personal-build.toml` (sibling), edit, and rebuild. The real
+# `personal-build.toml` is gitignored — do NOT commit your client_id / secret.
+#
+# You usually don't hand-write it: `scripts/gen-personal-build.sh` regenerates
+# it from a plaintext clients file (default ../OauthClients.txt), and CI
+# assembles it from per-provider secrets via scripts/write-personal-build.sh.
+#
+# Build flavours:
+#   pnpm tauri dev                             # personal (default) — reads this file
+#   pnpm tauri build                           # personal (default) — reads this file
+#   pnpm tauri build -- --no-default-features  # public release — this file is ignored
+#
+# Adding a host requires no Rust edits — just another `[[providers]]` block.
+#
+# Fields:
+#   kind                — REQUIRED. One of: github | gitlab | gitea | forgejo | bitbucket | generic
+#   hosts               — REQUIRED. Array of hostnames (multiple = aliases for the same forge).
+#   oauth_client_id     — REQUIRED. The OAuth App's public client id.
+#   oauth_client_secret — OPTIONAL. Set for GitHub (no PKCE-only path) and for any
+#                         GitLab / Gitea / Forgejo app created as a "Confidential
+#                         Client". Omit for public PKCE apps — a secret is then
+#                         sent to the token endpoint and a public client rejects it.
+#   name                — OPTIONAL. Display-label chip in sign-in lists. Omit to show the host.
+
+# ---- Example 1: a self-hosted Forgejo with public PKCE (no secret) ----
+# [[providers]]
+# kind            = "forgejo"
+# hosts           = ["git.your.net"]
+# oauth_client_id = "00000000-0000-0000-0000-000000000000"
+
+# ---- Example 2: a GitHub OAuth App (REQUIRES client_secret — GitHub has no PKCE-only path) ----
+# [[providers]]
+# kind                = "github"
+# hosts               = ["github.com"]
+# oauth_client_id     = "Iv1.xxxxxxxxxxxxxxxx"
+# oauth_client_secret = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+
+# ---- Example 3: a self-hosted GitLab with PKCE ----
+# [[providers]]
+# kind            = "gitlab"
+# hosts           = ["gitlab.acme.example"]
+# oauth_client_id = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"

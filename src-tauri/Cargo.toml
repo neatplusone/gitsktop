@@ -1,0 +1,110 @@
+[package]
+name = "gitsktop"
+version = "0.1.40"
+description = "Vendor-neutral, cross-platform git desktop client"
+authors = ["neat8 | neatplusone"]
+license = "MIT"
+repository = "https://github.com/neatplusone/gitsktop"
+edition = "2021"
+
+[lib]
+name = "gitsktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+# Default builds bake in personal-build.toml (gitignored) as provider
+# profiles + default OAuth client_ids — saves repeated OAuth setup across
+# personal dev devices. The TOML schema lives in personal-build.example.toml.
+# For a public release artefact (no personal data in the binary), pass
+# --no-default-features:
+#   pnpm tauri build -- --no-default-features
+default = ["personal-build"]
+personal-build = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+# Parses personal-build.toml at build time and codegens
+# src/personal_defaults.rs entries. Build-time only — does not ship
+# in the binary.
+toml = "0.8"
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+# Stage 10 plugins. All three are driven from Rust only (no JS API, so no
+# capability grants): see "App shell plugins" in docs/DEVELOPMENT.md.
+tauri-plugin-window-state = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+dirs = "5"
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1"
+thiserror = "2"
+base64 = "0.22"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }
+# keyring 3.x ships with NO platform backend enabled by default — every
+# Linux/macOS/Windows backend is opt-in via a feature flag. Without one
+# of these, set_password silently no-ops and get_password returns
+# NoEntry, which is exactly the failure that pitfall #7a in docs/DEVELOPMENT.md
+# describes from the user side. `sync-secret-service` gives us
+# persistent libsecret on Linux; the *-native features pull the OS
+# credential stores on macOS / Windows. `crypto-rust` keeps the memory-
+# zeroing dep tree pure-Rust (avoids dragging in OpenSSL).
+keyring = { version = "3", features = [
+    "apple-native",
+    "windows-native",
+    "sync-secret-service",
+    "crypto-rust",
+] }
+rand = "0.8"
+sha2 = "0.10"
+# Phase 3 of the credential-store UX: AES-256-GCM + HMAC-SHA256 power
+# the encrypted-file fallback (`encrypted_file_store`). Both crates are
+# pure-Rust and small — they slot alongside the existing sha2 + rand
+# without dragging openssl into the tree.
+aes-gcm = "0.10"
+hmac = "0.12"
+url = "2"
+zeroize = "1"
+# Used by commands/shells/* to tokenise (and pre-quote) shell command
+# strings — Windows shell paths like "C:\Program Files\Git\git-bash.exe"
+# need quote-aware splitting that plain split_whitespace can't handle.
+shlex = "1"
+# rustls is already a transitive dep via ureq's tls feature. We pull it in
+# explicitly so we can build a NoVerifier ClientConfig for per-host TLS
+# bypass (Preferences → Trusted hosts).
+rustls = "0.23"
+# Move-to-trash for the Remove Repository flow. Cross-platform: Linux
+# (XDG Trash via gio/freedesktop), macOS (NSFileManager trashItemAtURL),
+# Windows (SHFileOperation / IFileOperation to Recycle Bin).
+trash = "5"
+# Async Mutex for the per-identity single-flight lock in `token_refresh`
+# (held across the await of the blocking refresh call, so a fetch-all fires
+# exactly one token exchange per account). tauri already pulls tokio 1.x;
+# the `sync` feature unifies to that same version.
+tokio = { version = "1", features = ["sync"] }
+# Cross-process advisory file locking. The headless CLI mode (`gitsktop
+# push` / `gitsktop credential`) refreshes OAuth tokens out-of-process from
+# the GUI; flock on config.json around the read-modify-write keeps a
+# concurrent GUI write from clobbering the rotated token (the in-process
+# Mutex<Config> only serializes the GUI's own writes). Pure-Rust, no
+# build-deps beyond libc on unix.
+fs2 = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+# Editor detection probes HKLM/HKCU Uninstall keys (see
+# commands/editors/windows.rs). Linux + macOS builds never pull this in.
+winreg = "0.55"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Direct handle on the Secret Service D-Bus API so
+# `repair_default_keyring` can CREATE / unlock the default collection
+# instead of sending the user to Seahorse. Same crate + version the
+# `keyring` backend already links via `sync-secret-service`, so this
+# adds no new compiled code to the Linux build.
+dbus-secret-service = "4"

@@ -1,0 +1,275 @@
+:root {
+  --font-ui: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --rail-w: 48px;
+  --sidebar-w: 240px;
+  --titlebar-h: 44px;
+
+  --bg: #f7f7f8;
+  --bg-elev: #ffffff;
+  --bg-sunken: #ececef;
+  --border: #e1e1e6;
+  --border-strong: #c5c5cc;
+
+  --text: #1a1a1d;
+  --text-muted: #6b6b73;
+  --text-subtle: #8a8a92;
+
+  --accent: #1d9e75;
+  --accent-bg: rgba(29, 158, 117, 0.12);
+  --accent-border: rgba(29, 158, 117, 0.4);
+
+  --warn: #ba7517;
+  --warn-bg: rgba(186, 117, 23, 0.14);
+
+  --danger: #a32d2d;
+  --danger-bg: rgba(163, 45, 45, 0.14);
+
+  /* Aliases. Several components were written against `--warning` and
+     `--success`, which never existed — so their `var(--warning, #d29922)`
+     fallbacks always won and those colours never followed the theme. Naming
+     them here fixes every call site at once, which is safer than editing a
+     dozen of them. Prefer `--warn` / `--accent` in new code. */
+  --warning: var(--warn);
+  --success: var(--accent);
+
+  /* Same story, three more. `--bg-hover` is the worst of them: three of its
+     five call sites pass no fallback at all, so those hover states rendered
+     transparent — a button that visibly did nothing when you pointed at it.
+     `--accent-hover` fell back to `--accent` itself, which is the same
+     nothing with a fallback in front of it.
+
+     Defined only in `:root`, unlike `--warning`/`--success`: all three derive
+     from tokens that are themselves redefined per theme, so `color-mix`
+     toward `--text` lightens on a dark ground and darkens on a light one
+     without a second definition. `--accent-fg` is `#fff` because that is the
+     literal every `.btnPrimary` in the app already hardcodes — naming it
+     changes nothing today and makes a non-white accent possible later. */
+  --bg-hover: var(--bg-sunken);
+  --accent-fg: #fff;
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--text));
+
+  --info: #2c7dc7;
+  --info-bg: rgba(44, 125, 199, 0.14);
+
+  /* Commit-graph lanes. Six hues, cycled — more colours make adjacent
+     lanes harder to tell apart, not easier, and a lane's position is the
+     primary signal. Lane 0 is the accent because it is almost always the
+     mainline. Chosen to stay distinguishable for the common forms of
+     colour-blindness by varying lightness as well as hue. */
+  --graph-lane-0: #1d9e75;
+  --graph-lane-1: #2c7dc7;
+  --graph-lane-2: #b8641c;
+  --graph-lane-3: #8250c4;
+  --graph-lane-4: #b03060;
+  --graph-lane-5: #6b7280;
+
+  --add-bg: rgba(29, 158, 117, 0.12);
+  --add-fg: #156c50;
+  --del-bg: rgba(163, 45, 45, 0.12);
+  --del-fg: #7a2222;
+  /* Intra-line emphasis — same hues at ~3x the row alpha so the changed
+     span pops against the tinted line without becoming a solid block. */
+  --add-emph-bg: rgba(29, 158, 117, 0.32);
+  --del-emph-bg: rgba(163, 45, 45, 0.32);
+  --syn-keyword: #672391;
+  --syn-string: #6f3d00;
+  --syn-comment: #4a4b52;
+  --syn-number: #094a8c;
+  --syn-type: #004e58;
+  --syn-function: #2f3fa3;
+  --hunk-header: #6b6b73;
+
+  /* Solid status-badge fills — saturated enough to carry white text in both
+     themes. Used by ChangesList + CommitDetail file-list pills. */
+  --badge-fg: #ffffff;
+  --badge-added: #2ea44f;
+  --badge-modified: #c98a14;
+  --badge-deleted: #cf222e;
+  --badge-renamed: #1c7fd6;
+  --badge-conflicted: #b3201d;
+  --badge-untracked: #5a8a3a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.10);
+
+  color-scheme: light;
+}
+
+/* data-theme on <html> is set by PreferencesContext; absent = follow OS. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a1d;
+    --bg-elev: #25252a;
+    --bg-sunken: #131316;
+    --border: #34343a;
+    --border-strong: #494950;
+
+    --text: #e8e8ec;
+    --text-muted: #9c9ca6;
+    --text-subtle: #6b6b73;
+
+    --accent: #34c391;
+  --graph-lane-0: #34c391;
+  --graph-lane-1: #4d9fe8;
+  --graph-lane-2: #e0913f;
+  --graph-lane-3: #a880e8;
+  --graph-lane-4: #e0678f;
+  --graph-lane-5: #9aa3b2;
+    --accent-bg: rgba(52, 195, 145, 0.16);
+    --accent-border: rgba(52, 195, 145, 0.45);
+
+    --warn: #d4943c;
+  --warning: var(--warn);
+  --success: var(--accent);
+    --warn-bg: rgba(212, 148, 60, 0.18);
+
+    --danger: #d96363;
+    --danger-bg: rgba(217, 99, 99, 0.18);
+
+    --info: #5fa8e8;
+    --info-bg: rgba(95, 168, 232, 0.18);
+
+    --add-bg: rgba(52, 195, 145, 0.18);
+    --add-fg: #7fdcb6;
+    --del-bg: rgba(217, 99, 99, 0.18);
+    --del-fg: #f0a6a6;
+    --add-emph-bg: rgba(52, 195, 145, 0.4);
+    --del-emph-bg: rgba(217, 99, 99, 0.4);
+    --syn-keyword: #e2c9ff;
+    --syn-string: #f5cc90;
+    --syn-comment: #c8c8d0;
+    --syn-number: #b0daff;
+    --syn-type: #9ce8e0;
+    --syn-function: #ccd2ff;
+    --hunk-header: #9c9ca6;
+
+    --badge-fg: #ffffff;
+    --badge-added: #3fb950;
+    --badge-modified: #d29922;
+    --badge-deleted: #f0524a;
+    --badge-renamed: #4493f8;
+    --badge-conflicted: #e0625b;
+    --badge-untracked: #8ab86a;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a1a1d;
+  --bg-elev: #25252a;
+  --bg-sunken: #131316;
+  --border: #34343a;
+  --border-strong: #494950;
+
+  --text: #e8e8ec;
+  --text-muted: #9c9ca6;
+  --text-subtle: #6b6b73;
+
+  --accent: #34c391;
+  --graph-lane-0: #34c391;
+  --graph-lane-1: #4d9fe8;
+  --graph-lane-2: #e0913f;
+  --graph-lane-3: #a880e8;
+  --graph-lane-4: #e0678f;
+  --graph-lane-5: #9aa3b2;
+  --accent-bg: rgba(52, 195, 145, 0.16);
+  --accent-border: rgba(52, 195, 145, 0.45);
+
+  --warn: #d4943c;
+  --warning: var(--warn);
+  --success: var(--accent);
+  --warn-bg: rgba(212, 148, 60, 0.18);
+
+  --danger: #d96363;
+  --danger-bg: rgba(217, 99, 99, 0.18);
+
+  --info: #5fa8e8;
+  --info-bg: rgba(95, 168, 232, 0.18);
+
+  --add-bg: rgba(52, 195, 145, 0.18);
+  --add-fg: #7fdcb6;
+  --del-bg: rgba(217, 99, 99, 0.18);
+  --del-fg: #f0a6a6;
+  --add-emph-bg: rgba(52, 195, 145, 0.4);
+  --del-emph-bg: rgba(217, 99, 99, 0.4);
+  --syn-keyword: #e2c9ff;
+  --syn-string: #f5cc90;
+  --syn-comment: #c8c8d0;
+  --syn-number: #b0daff;
+  --syn-type: #9ce8e0;
+  --syn-function: #ccd2ff;
+  --hunk-header: #9c9ca6;
+
+  --badge-fg: #ffffff;
+  --badge-added: #3fb950;
+  --badge-modified: #d29922;
+  --badge-deleted: #f0524a;
+  --badge-renamed: #4493f8;
+  --badge-conflicted: #e0625b;
+  --badge-untracked: #8ab86a;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+
+  color-scheme: dark;
+}
+
+/* Privacy: blur every <PrivateEmail> when the user has flipped
+ * Appearance → Blur emails. PreferencesContext mirrors the pref onto
+ * <html data-blur-emails="true"> so a single global rule handles the
+ * effect without each component needing to subscribe. Hover un-blurs
+ * so the user can still read the address with a mouse-over. */
+html[data-blur-emails="true"] .private-email {
+  filter: blur(12px);
+  transition: filter 0.3s ease-in-out;
+}
+
+html[data-blur-emails="true"] .private-email:hover {
+  filter: none;
+}
+
+/* Accessibility pane. Link-looking buttons are matched by class name, because most
+   links in this app are buttons and CSS module names keep their source name. */
+html[data-underline-links] a,
+html[data-underline-links] button[class*="link" i] {
+  text-decoration: underline;
+}
+
+html[data-reduce-motion] *,
+html[data-reduce-motion] *::before,
+html[data-reduce-motion] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

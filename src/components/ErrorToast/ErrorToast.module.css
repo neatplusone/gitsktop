@@ -1,0 +1,118 @@
+/* Anchored above the UndoToast slot (bottom-right, ~56px tall) so an error
+   and an undo can coexist without overlap. */
+.stack {
+  position: fixed;
+  right: var(--space-4);
+  bottom: calc(var(--space-4) + 64px);
+  z-index: 1750;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-end;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--danger, #d64545);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  min-width: 320px;
+  max-width: 480px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.message {
+  flex: 1;
+  /* Errors get copied into bug reports — keep them selectable. */
+  user-select: text;
+  -webkit-user-select: text;
+  word-break: break-word;
+  white-space: pre-wrap;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.action {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.action:hover {
+  text-decoration: underline;
+}
+
+.close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--text);
+}
+
+/* A paused operation is not a failure. Same surface, informational accent —
+   red on "your squash is waiting for you" reads as "your squash broke". */
+.toastInfo {
+  border-left-color: var(--info);
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1, 4px);
+}
+
+.detailsBar {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.detailsToggle {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.detailsToggle:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Git's own text. Selectable and scrollable, since it goes into bug reports. */
+.details {
+  margin: 0;
+  padding: var(--space-2);
+  max-height: 160px;
+  overflow: auto;
+  background: var(--bg-sunken);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  -webkit-user-select: text;
+}
