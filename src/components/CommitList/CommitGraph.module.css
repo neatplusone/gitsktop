@@ -1,0 +1,20 @@
+/* The graph gutter. `height: 100%` with percentage y-coordinates is what
+ * lets one SVG per row stretch to whatever height that row turns out to be —
+ * rows are not uniform, since co-authors add a line.
+ *
+ * Absolute, so it can't set that height itself: WebKitGTK doesn't resolve the
+ * 100% in flow, falls back to an SVG's default 150px, and every row grew to it.
+ * The row's gutter track already reserves the width. */
+.graph {
+  display: block;
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: visible;
+}
+
+/* Search results are not a contiguous history, so the connecting lines
+ * would be fiction. The node alone still marks the row and keeps the
+ * left edge aligned with the graph view. */
+.dimmed {
+  opacity: 0.45;
+}

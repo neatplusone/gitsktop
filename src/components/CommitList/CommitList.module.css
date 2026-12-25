@@ -1,0 +1,501 @@
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  /* Above the avatar stack (z-index up to 10 on hover) so commit avatars
+     scroll *under* the sticky filter instead of painting over it. */
+  z-index: 20;
+}
+
+.filterInput {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px 8px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  grid-template-rows: auto auto auto;
+  column-gap: var(--space-2);
+  row-gap: 2px;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  align-items: start;
+}
+
+.item:hover {
+  background: var(--bg-sunken);
+}
+
+.itemActive,
+.itemActive:hover {
+  background: var(--accent-bg);
+  border-left-color: var(--accent);
+}
+
+.avatarCell {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+
+/* Author avatar followed by overlapping co-author faces, left-aligned in the
+   fixed-width gutter so single-author rows still line up with co-authored ones.
+   Collapsed the cluster caps at 3 faces (author + 2) plus a "+N" chip; on hover
+   the faces fan apart, any hidden faces reveal, and the chip drops — matching
+   GitHub Desktop's AvatarStack. */
+.avatarStack {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+}
+
+.stackFace {
+  position: relative;
+  display: inline-flex;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px var(--bg-elev);
+  transition: margin 0.12s ease-in-out;
+}
+
+.stackFace:not(:first-child) {
+  margin-left: -6px;
+}
+
+/* Earlier faces sit above later ones (author on top). */
+.stackFace:nth-child(1) {
+  z-index: 5;
+}
+.stackFace:nth-child(2) {
+  z-index: 4;
+}
+.stackFace:nth-child(3) {
+  z-index: 3;
+}
+.stackFace:nth-child(4) {
+  z-index: 2;
+}
+
+/* Collapsed: hide the 4th face onward (the chip stands in for them). */
+.stackFace:nth-child(n + 4) {
+  display: none;
+}
+
+.stackMore {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-size: 7px;
+  font-weight: 700;
+  box-shadow: 0 0 0 1.5px var(--bg-elev);
+  transition: margin 0.12s ease-in-out;
+}
+
+/* Hover: lift above the message text, fan the faces apart, reveal hidden
+   faces, and drop the "+N" chip. Only when there's actually a stack. */
+.avatarStackMulti:hover {
+  z-index: 10;
+}
+
+.avatarStackMulti:hover .stackFace:not(:first-child),
+.avatarStackMulti:hover .stackMore {
+  margin-left: 1px;
+}
+
+.avatarStackMulti:hover .stackFace:nth-child(n + 4) {
+  display: inline-flex;
+}
+
+.avatarStackMulti:hover .stackMore {
+  display: none;
+}
+
+.message {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.time {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ↑ marker on commits the upstream doesn't have yet. Accent-colored so it
+ * reads as "outgoing", not an error. */
+.unpushed {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 4px;
+  cursor: default;
+}
+
+.authorLine {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.hash {
+  grid-column: 3;
+  grid-row: 2;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.tagRow {
+  grid-column: 2 / span 2;
+  grid-row: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-top: 2px;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 1px 6px;
+  border-radius: 10px;
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.tagLocal {
+  background: var(--accent-bg);
+  color: var(--add-fg);
+  border-color: var(--accent-border);
+}
+
+.tagRemote {
+  background: var(--info-bg);
+  color: var(--info);
+}
+
+.tagVersion {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.loading,
+.empty {
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.loadMoreRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-2) var(--space-4);
+}
+
+.loadingMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.spin {
+  animation: commitlist-spin 0.8s linear infinite;
+}
+
+@keyframes commitlist-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadMoreBtn,
+.retryBtn {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.retryBtn {
+  margin-top: var(--space-2);
+}
+
+.loadMoreBtn:hover:not(:disabled),
+.retryBtn:hover:not(:disabled) {
+  border-color: var(--text-muted);
+  color: var(--text);
+}
+
+.loadMoreBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---- Conventional Commit badges -------------------------------------- */
+
+/* The type (and scope) lifted out of the subject line. Sized to sit inside
+ * the message row without changing its height, so turning badges off does
+ * not reflow the list. */
+.ccBadge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 5px;
+  margin-right: 6px;
+  border-radius: 3px;
+  vertical-align: baseline;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--cc-tone, var(--text-muted)) 18%, transparent);
+  color: var(--cc-tone, var(--text-muted));
+  border: 1px solid color-mix(in srgb, var(--cc-tone, var(--text-muted)) 40%, transparent);
+}
+
+/* A breaking change outranks its type's own colour. */
+.ccBreaking {
+  --cc-tone: var(--danger, #f85149);
+  font-weight: 600;
+}
+
+/* fixup!/squash! markers: what git will do with the commit, so they read
+ * ahead of the type and stay deliberately plain. */
+.ccFixup {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 14px;
+  padding: 0 4px;
+  margin-right: 4px;
+  border-radius: 3px;
+  color: var(--text-muted);
+  background: var(--bg-elev);
+  border: 1px dashed var(--border);
+}
+
+/* Tones. Grouped by what the change does rather than one hue per type:
+ * additions green, fixes amber, everything structural blue, and the purely
+ * housekeeping types stay muted so they don't compete for attention. */
+.cc_feat { --cc-tone: var(--success, #3fb950); }
+.cc_fix { --cc-tone: var(--warning, #d29922); }
+.cc_perf { --cc-tone: var(--success, #3fb950); }
+.cc_revert { --cc-tone: var(--danger, #f85149); }
+.cc_refactor { --cc-tone: var(--accent, #58a6ff); }
+.cc_build { --cc-tone: var(--accent, #58a6ff); }
+.cc_ci { --cc-tone: var(--accent, #58a6ff); }
+.cc_docs { --cc-tone: var(--text-muted); }
+.cc_style { --cc-tone: var(--text-muted); }
+.cc_test { --cc-tone: var(--text-muted); }
+.cc_chore { --cc-tone: var(--text-muted); }
+.ccOther { --cc-tone: var(--text-muted); }
+
+/* ---- Whole-history search -------------------------------------------- */
+
+/* Spinner inside the filter row, so "still looking" reads at the point of
+ * input rather than somewhere else on screen. */
+.searchSpinner {
+  flex: none;
+  color: var(--text-muted);
+}
+
+/* The result count and the pickaxe toggle. Only rendered while a search is
+ * active, so it costs nothing in the normal browsing case. */
+.searchBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 3px var(--space-3);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+}
+
+.searchCount {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Truncation notice and search errors. Warning-toned: both mean the list
+ * on screen is not the whole answer. */
+.searchNote {
+  padding: 3px var(--space-3);
+  font-size: 11px;
+  color: var(--warning, #d29922);
+  background: color-mix(in srgb, var(--warning, #d29922) 10%, transparent);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Hint mode: the git command this search resolves to. */
+.searchHint {
+  display: block;
+  padding: 3px var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* ---- Commit graph gutter --------------------------------------------- */
+
+/* Every row reserves the SAME gutter width — the widest in the loaded
+ * window — so the avatar and message columns stay aligned even though each
+ * row draws a different number of lanes.
+ *
+ * Adding a track at the front means every other cell has to move with it.
+ * Each one below names an explicit grid-column, so without these overrides
+ * the gutter would be placed by auto-placement into the first free track
+ * (the trailing `auto`), leaving the avatar in the gutter and the subject
+ * in the 34px column — a scrambled row rather than a missing graph.
+ *
+ * `--graph-gutter` is not a theme token: CommitList sets it inline per row
+ * from the measured lane count, and the `0px` fallback is what a row with no
+ * graph gets. A sweep looking for undefined custom properties will flag it;
+ * it is the one legitimate case. */
+.itemWithGraph {
+  grid-template-columns: var(--graph-gutter, 0px) 34px 1fr auto;
+}
+
+.itemWithGraph .avatarCell {
+  grid-column: 2;
+}
+
+.itemWithGraph .message,
+.itemWithGraph .authorLine {
+  grid-column: 3;
+}
+
+.itemWithGraph .time,
+.itemWithGraph .hash {
+  grid-column: 4;
+}
+
+.itemWithGraph .tagRow {
+  grid-column: 3 / span 2;
+}
+
+/* Spans every grid row so the lines run the full height of the commit,
+ * which is not a fixed number: a commit with co-authors is taller.
+ *
+ * The negative margins are what make the lines continuous. A grid item is
+ * laid out inside the row's *content* box, so without them every lane would
+ * stop short of the row's padding and its border, leaving a 25px gap at
+ * each boundary — a dashed column instead of a line. */
+.graphCell {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: stretch;
+  display: flex;
+  min-height: 100%;
+  margin-top: calc(var(--space-3) * -1);
+  margin-bottom: calc(var(--space-3) * -1 - 1px);
+}
+
+/* A merge commit mostly records that history joined, so it recedes beside the
+   commits carrying the work. Dims the text only: the graph and badges keep
+   their colours. */
+.itemMerge .message {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* Drag targets. Box shadows rather than a transform, which would move the row
+ * under the cursor and strobe dragenter between neighbours. */
+.itemDropOn {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.itemDropBefore {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.itemDropAfter {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.itemDropRefused {
+  opacity: 0.55;
+}
+
+.commitDragGhost {
+  max-width: 280px;
+  padding: 4px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}

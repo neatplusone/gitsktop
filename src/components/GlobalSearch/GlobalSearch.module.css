@@ -1,0 +1,169 @@
+/* Sits near the top rather than dead centre: the list grows downward as the
+ * query loosens, and a vertically centred panel would jump as it does. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 15vh;
+  z-index: 2500;
+}
+
+.panel {
+  width: 560px;
+  max-width: 90vw;
+  max-height: 65vh;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+/* Overrides the App.css input base: the row already draws the frame. */
+.input {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  padding: 6px 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.results {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-1) 0;
+}
+
+.groupTitle {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: var(--space-2) var(--space-3) var(--space-1);
+}
+
+/* name · workspace on the first line, path under it. */
+.row {
+  display: grid;
+  grid-template-columns: 8px auto auto 1fr;
+  grid-template-areas:
+    "dot name current workspace"
+    ".   path path    path";
+  align-items: center;
+  column-gap: var(--space-2);
+  row-gap: 1px;
+  padding: 6px var(--space-3);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.rowActive {
+  background: var(--accent-bg);
+}
+
+.dot {
+  grid-area: dot;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.name {
+  grid-area: name;
+  font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.current {
+  grid-area: current;
+  font-size: 10px;
+  padding: 0 5px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+}
+
+.workspace {
+  grid-area: workspace;
+  justify-self: end;
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.path {
+  grid-area: path;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-subtle);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.more,
+.empty {
+  padding: var(--space-3);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.footer kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 1px 4px;
+  margin-right: 2px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}

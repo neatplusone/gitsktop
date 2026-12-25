@@ -1,0 +1,492 @@
+.sidebar {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.identityBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+  min-height: 56px;
+  width: 100%;
+  background: transparent;
+  text-align: left;
+}
+
+/* Avatar + name, clickable → workspace overview. (Rename/colour lives on the
+   gear button; this just navigates.) */
+.identityMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.identityMain:disabled {
+  cursor: default;
+}
+
+.identityMain:hover:not(:disabled) .identityName {
+  color: var(--accent);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.avatarLogo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.manageBtn {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+}
+
+.manageBtn:hover {
+  background: var(--bg-sunken);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.identityText {
+  flex: 1;
+  min-width: 0;
+}
+
+.identityName {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.identityEmail {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.identityRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px var(--space-3) 8px var(--space-3);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  width: 100%;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  text-align: left;
+  font-family: inherit;
+}
+
+.identityRow:hover {
+  background: var(--bg-sunken);
+  color: var(--text);
+}
+
+.identityRowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.identityRowName {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identityRowEmail {
+  font-size: 10px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.identityRowNone {
+  font-style: italic;
+  color: var(--warn);
+}
+
+/* Active per-repo (or per-remote) identity override — distinguishes the
+   effective identity from the plain workspace default in the top row. */
+.identityRowOverride {
+  align-self: flex-start;
+  margin-top: 2px;
+  max-width: 100%;
+  padding: 0 5px;
+  border-radius: 6px;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--warn);
+  background: color-mix(in srgb, var(--warn) 16%, transparent);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.identityRowChevron {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.repoSection {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border);
+  max-height: 40%;
+  /* The list scrolls, not the section, so the header's filter and add buttons
+   * can never scroll out of reach. */
+  overflow: hidden;
+}
+
+.repoResizeHandle {
+  height: 4px;
+  flex-shrink: 0;
+  background: var(--border);
+  cursor: row-resize;
+  position: relative;
+  z-index: 1;
+}
+
+.repoResizeHandle:hover,
+.repoResizeHandleDragging {
+  background: var(--accent);
+}
+
+.repoResizeHandle::after {
+  content: "";
+  position: absolute;
+  inset: -3px 0;
+}
+
+.repoSectionHeader {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-sunken);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.repoSectionToggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.repoSectionToggle:hover {
+  color: var(--text);
+}
+
+.chevron {
+  display: inline-block;
+  transition: transform 0.12s ease;
+  font-size: 8px;
+}
+
+.chevronCollapsed {
+  transform: rotate(-90deg);
+}
+
+.addRepoBtn,
+.searchBtn {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.addRepoBtn:hover,
+.searchBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.searchBtn svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+
+.searchInput {
+  flex: 1;
+  font-size: 11px;
+  padding: 2px 6px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  text-transform: none;
+  letter-spacing: 0;
+  min-width: 0;
+}
+
+.repoCount {
+  font-weight: 500;
+  font-size: 10px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.repoList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.repoItem {
+  display: grid;
+  /* `minmax(84px, …)` on the name, not a bare `1fr`. Grid sizes an `auto`
+   * track from its content before distributing what is left to `fr`, so on a
+   * 240px sidebar a crowded status column — pin, visibility badge, dirty dot,
+   * ahead and behind counts, branch — would take its ~167px and collapse the
+   * repository name to nothing. Backwards: the name is what you scan for. The
+   * floor makes the branch give way instead, which it can, because it is the
+   * only shrinkable thing in that column (`min-width: 0` plus an ellipsis). */
+  grid-template-columns: 8px minmax(84px, 1fr) auto;
+  gap: var(--space-2);
+  align-items: center;
+  padding: 6px var(--space-3);
+  font-size: 12px;
+  color: var(--text);
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  user-select: none;
+}
+
+.repoItem:hover {
+  background: var(--bg-sunken);
+}
+
+.repoItemActive {
+  background: var(--accent-bg);
+  border-left-color: var(--accent);
+}
+
+.repoItemDragging {
+  opacity: 0.4;
+}
+
+/* Without this, crossing a row's own spans fires dragenter/dragleave and the
+ * insertion line flickers. */
+.repoListDragging .repoItem > * {
+  pointer-events: none;
+}
+
+/* Inset, not a pseudo-element outside the row: `.repoList` is the scroller, so
+ * that would be clipped on the first and last rows. */
+.repoItem[data-reorder-before="true"] {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.repoItem[data-reorder-after="true"] {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* Built in dragstart and handed to setDragImage; see utils/dragGhost.ts. */
+.repoDragGhost {
+  max-width: 240px;
+  padding: 4px var(--space-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+}
+
+.repoDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-subtle);
+  flex-shrink: 0;
+}
+
+.repoDotActive {
+  background: var(--accent);
+}
+
+.repoName {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Pinned marker. Muted on purpose — the pin's real effect is the row's
+ * position, and a loud icon on the rows you look at most is noise. */
+.repoPin {
+  color: var(--text-muted);
+  flex: none;
+  opacity: 0.75;
+}
+
+/* Column 3: visibility badges + branch pill, right-aligned. */
+.repoMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.tab {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  text-align: center;
+  background: var(--bg-elev);
+}
+
+.tab:hover:not(:disabled) {
+  background: var(--bg-sunken);
+  color: var(--text);
+}
+
+.tabActive {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.listScroll {
+  flex: 1;
+  overflow-y: auto;
+  /* With the tabs, this is REPO_SECTION_BOTTOM_MIN. A floor rather than 0 so the
+   * repo section gives ground when the window is too short for both. */
+  min-height: 120px;
+}
+
+.empty {
+  padding: var(--space-4);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* A linked worktree, tucked under the checkout it belongs to. The rule is a
+ * connector rather than plain padding: at 12px of indent alone the nesting
+ * reads as a rendering accident, and a worktree row is otherwise identical to
+ * a repository row. */
+.repoItemNested {
+  padding-left: calc(var(--space-3) + 14px);
+  position: relative;
+}
+
+.repoItemNested::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-3) + 4px);
+  top: 0;
+  bottom: 50%;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.repoItemNested::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--space-3) + 4px);
+  top: 50%;
+  width: 6px;
+  height: 1px;
+  background: var(--border-strong);
+}

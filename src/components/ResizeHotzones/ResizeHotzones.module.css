@@ -1,0 +1,90 @@
+/* The window has decorations: false, so the WM doesn't paint resize edges
+ * or provide resize cursors at the borders. These overlays sit on top of
+ * everything and only catch pointer events along the very outside of the
+ * window — content underneath stays clickable as usual.
+ *
+ * Each hotzone:
+ * - has pointer-events: auto only over its thin strip
+ * - shows the correct resize cursor on hover
+ * - on pointerdown calls Tauri's startResizeDragging() in the matching direction
+ *
+ * Corners (8x8) get priority over edges via z-index so the cursor stays
+ * diagonal when you're right at the corner.
+ */
+
+.zone {
+  position: fixed;
+  z-index: 100000;
+  background: transparent;
+  user-select: none;
+}
+
+/* Edges */
+.top {
+  top: 0;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  cursor: ns-resize;
+}
+
+.bottom {
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+  height: 4px;
+  cursor: ns-resize;
+}
+
+.left {
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  cursor: ew-resize;
+}
+
+.right {
+  right: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  cursor: ew-resize;
+}
+
+/* Corners */
+.topLeft {
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  cursor: nwse-resize;
+  z-index: 100001;
+}
+
+.topRight {
+  top: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  cursor: nesw-resize;
+  z-index: 100001;
+}
+
+.bottomLeft {
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  cursor: nesw-resize;
+  z-index: 100001;
+}
+
+.bottomRight {
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  cursor: nwse-resize;
+  z-index: 100001;
+}

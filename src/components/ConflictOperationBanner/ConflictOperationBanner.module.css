@@ -1,0 +1,130 @@
+.banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+/* Amber while there's an op to finish — distinct from the red network-error
+   banner; this is an in-progress state, not a failure. */
+.conflict {
+  background: var(--warn-bg, var(--bg-sunken));
+  border-bottom-color: var(--warn, #d4943c);
+}
+
+.info {
+  background: var(--bg-sunken);
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--warn, var(--text));
+}
+
+.info .label {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.body {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.error {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--danger);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.confirmText {
+  font-size: 12px;
+  color: var(--text);
+  margin-right: var(--space-2);
+}
+
+.dismiss {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 var(--space-2);
+}
+
+.dismiss:hover {
+  color: var(--text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn {
+  padding: 5px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--text-muted);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.btnPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  background: var(--add-fg);
+  border-color: var(--add-fg);
+}
+
+.btnDanger {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #fff;
+}
+
+.hintCmds {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hintCmds code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--bg-sunken);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  width: fit-content;
+}

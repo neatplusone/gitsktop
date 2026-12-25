@@ -1,0 +1,539 @@
+.root {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* Focusable so Ctrl+F can tell the diff has focus; a click isn't worth a ring. */
+.root:focus {
+  outline: none;
+}
+
+.stickyHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.filePath {
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The path itself truncates so the SVG toggle keeps its place on the right
+ * rather than being pushed off a long path. */
+.filePathText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Source-vs-rendered switch, shown only for SVG — the one image format git
+ * treats as text, so both views are meaningful. */
+.svgToggle {
+  display: inline-flex;
+  flex: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.svgToggleBtn {
+  background: transparent;
+  border: 0;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 10px;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+
+.svgToggleBtn:hover {
+  background: var(--bg-hover, rgba(127, 127, 127, 0.12));
+}
+
+.svgToggleBtnActive {
+  background: var(--accent-bg);
+  color: var(--text);
+}
+
+.svgToggleSolo {
+  flex: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 10px;
+  padding: 1px 8px;
+  cursor: pointer;
+}
+
+.svgToggleSolo:hover:not(:disabled) {
+  background: var(--bg-hover, rgba(127, 127, 127, 0.12));
+}
+
+.svgToggleSolo:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.findBar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+}
+
+.findInput {
+  width: 220px;
+  min-width: 0;
+}
+
+.findCount {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* An outline on the active match rather than a size or weight change, which
+ * would move the text being read. */
+.findMark {
+  background: var(--warn-bg, rgba(201, 162, 39, 0.3));
+  border-radius: 2px;
+}
+
+.findMarkActive {
+  outline: 2px solid var(--warn, #c9a227);
+  outline-offset: -1px;
+}
+
+.expandNotice {
+  padding: var(--space-1) var(--space-4);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.gapRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-4);
+  font-family: var(--font-ui);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: var(--bg-sunken);
+  border-top: 1px solid var(--border);
+}
+
+.gapLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.lineExpanded {
+  color: var(--text-muted);
+}
+
+/* One grid per run of rows, not per row, so the columns stay aligned and a tall
+ * wrapped line on one side holds the row open on the other. */
+.splitGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.splitGrid > :nth-child(odd) {
+  border-right: 1px solid var(--border);
+}
+
+.lineEmpty {
+  background: var(--bg-sunken);
+}
+
+.binary {
+  padding: var(--space-5);
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+}
+
+.hunk {
+  border-bottom: 1px solid var(--border);
+}
+
+.hunkHeader {
+  padding: 4px var(--space-4);
+  color: var(--hunk-header);
+  background: var(--bg-sunken);
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.hunkHeaderText {
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+
+.hunkAction {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--text);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hunkAction:hover:not(:disabled) {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.hunkAction:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: auto 24px 1fr;
+  padding: 0 var(--space-2);
+  white-space: pre;
+  align-items: baseline;
+}
+
+.lineNos {
+  display: flex;
+  user-select: none;
+  pointer-events: none;
+  color: var(--text-subtle);
+}
+
+.lineNos[data-old]::before,
+.lineNos[data-new]::after {
+  box-sizing: content-box;
+  width: var(--line-no-digits, 4ch);
+  padding-right: 1ch;
+  text-align: right;
+}
+
+.lineNos[data-old]::before {
+  /* The zero-width space gives an empty cell a text baseline. Without it, the row
+     aligned on the empty box's bottom edge and added lines sat out of line. */
+  content: attr(data-old) "\200b";
+}
+
+.lineNos[data-new]::after {
+  content: attr(data-new) "\200b";
+}
+
+.lineAdd {
+  background: var(--add-bg);
+  color: var(--add-fg);
+}
+
+.lineDel {
+  background: var(--del-bg);
+  color: var(--del-fg);
+}
+
+/* Git conflict markers (<<<<<<< / ||||||| / ======= / >>>>>>>). Given a bold
+ * accent band so the ours/base/theirs boundaries stand out from surrounding
+ * add/del lines while resolving a conflict. Overrides the add/del colors. */
+.conflictMarker {
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Intra-line emphasis: the actual changed span inside a paired del/add
+ * line pair. Rounded so adjacent context reads as "inserted chunk". */
+.emphAdd {
+  background: var(--add-emph-bg);
+  border-radius: 2px;
+}
+
+.emphDel {
+  background: var(--del-emph-bg);
+  border-radius: 2px;
+}
+
+/* Syntax colour. Colour only: a weight or style change would shift the column
+ * alignment some fonts rely on. Overrides the add/del foreground on purpose;
+ * the row background and the gutter sign still say what changed. */
+.synKeyword { color: var(--syn-keyword); }
+.synString { color: var(--syn-string); }
+.synComment { color: var(--syn-comment); }
+.synNumber { color: var(--syn-number); }
+.synType { color: var(--syn-type); }
+.synFunction { color: var(--syn-function); }
+
+/* Trojan-source guard above the hunks. */
+.bidiWarning {
+  margin: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  font-size: 12px;
+  border: 1px solid var(--warn, #c9a227);
+  border-radius: var(--radius-md);
+  background: var(--warn-bg, rgba(201, 162, 39, 0.12));
+}
+
+.showAnywayBtn {
+  display: block;
+  margin: var(--space-2) auto 0;
+  padding: var(--space-1) var(--space-3);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.showAnywayBtn:hover {
+  background: var(--accent-bg);
+}
+
+.gutter {
+  color: var(--text-subtle);
+  text-align: center;
+  user-select: none;
+}
+
+/* The line's text. Wrapping is the default and always has been: `pre-wrap`
+ * keeps leading indentation, and `anywhere` breaks an unbroken token such as
+ * a minified line or a base64 blob.
+ *
+ * The toggle has to switch THIS element, not the row. `.line` is a grid with
+ * no text node of its own, so white-space set there reaches the text only by
+ * inheritance — and this rule would win over it regardless. */
+.content {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* Appearance → Wrap long diff lines, turned off. Long lines then run off to
+ * the side and columns stay aligned across rows, which is what makes a
+ * one-character change easy to spot. The scroll container lives here rather
+ * than on `.root` so it only exists when the user asks for it — `.root` also
+ * hosts the sticky file-path header, and making it a scrollport would change
+ * what that header sticks to. */
+.rootNoWrap .hunk,
+.rootNoWrap .gapBlock {
+  overflow-x: auto;
+}
+
+/* Both columns inside the one scroller, so the sides scroll together. */
+.rootNoWrap .splitGrid {
+  grid-template-columns: minmax(50%, max-content) minmax(50%, max-content);
+}
+
+.rootNoWrap .content {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Image-diff preview surfaces. Centred so portrait + landscape sit
+ * neatly; checkerboard background shows transparency. */
+.imageSplit {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.imageSingle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.imageSide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.imageLabel {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.imageBlob {
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  background-color: var(--bg-sunken);
+  background-image:
+    linear-gradient(45deg, var(--border) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--border) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--border) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--border) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.imageModes {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.imageCompare {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+/* Both images in one grid cell, pinned top-left. Their widths are percentages of
+ * this box, which is what gives them a common scale. */
+.imageStack {
+  display: grid;
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  /* Keeps the difference blend from reaching whatever is behind the diff. */
+  isolation: isolate;
+  background-color: var(--bg-sunken);
+  background-image:
+    linear-gradient(45deg, var(--border) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--border) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--border) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--border) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+/* A checkerboard would blend into the result. Black is what "no difference" is. */
+.imageStackDifference {
+  background: #000;
+}
+
+.imageLayer {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: start;
+  height: auto;
+  min-width: 0;
+}
+
+.imageSwipeLine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+
+.imageSlider {
+  width: min(320px, 100%);
+}
+
+/* Line selection. The gutter is the control so text in the line stays
+ * selectable with the mouse the ordinary way. */
+.gutterBtn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  padding: 0;
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 2px;
+}
+
+.gutterBtn:hover {
+  background: var(--accent-bg);
+}
+
+.gutterBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.lineSelected {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.lineSelected .gutterBtn {
+  background: var(--accent);
+  color: var(--bg-elev);
+  font-weight: 700;
+}
+
+.lineBar {
+  position: sticky;
+  bottom: var(--space-3);
+  z-index: 2;
+  width: fit-content;
+  margin: var(--space-2) var(--space-3) var(--space-2) auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-family: var(--font-ui);
+  font-size: 11px;
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.lineBarCount {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.lineBarDanger:hover:not(:disabled) {
+  background: var(--del-bg);
+  border-color: var(--del-fg);
+  color: var(--del-fg);
+}

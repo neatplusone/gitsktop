@@ -1,0 +1,110 @@
+/* Wider than the other multi-op dialogs: every row carries a picker, a sha, a
+   subject, and sometimes a message box, and wrapping those makes the plan
+   hard to read at a glance — which is the only reason to prefer this over a
+   terminal. */
+.modal {
+  width: 720px;
+  max-width: 94vw;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+/* A dropped commit is still listed — seeing what you are removing is the
+   point — but it should not read as part of the result. */
+.rowDropped {
+  opacity: 0.55;
+  text-decoration: line-through;
+  text-decoration-color: var(--text-subtle);
+}
+
+.rowMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.action {
+  flex: none;
+  width: 96px;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.subject {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Explains the one case where the meld reaches outside the selection. */
+.rowNote {
+  font-size: 10px;
+  color: var(--text-muted);
+  padding-left: calc(96px + var(--space-3));
+}
+
+.message {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  resize: vertical;
+  padding: var(--space-2);
+  color: var(--text);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.message:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+/* What the history will look like afterwards. The plan is easy to lose track
+   of once a few rows are melding, and this is the sentence people actually
+   check before committing to a rewrite. */
+.summary {
+  margin-top: var(--space-3);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.hint {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  max-height: 140px;
+  overflow: auto;
+  white-space: pre;
+}

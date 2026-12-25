@@ -1,0 +1,331 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info {
+  min-width: 0;
+}
+
+.message {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.sha {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+.shaGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.timestamp {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+/* The `abc1234…def5678` range endpoints in the multi-commit header. */
+.rangeRefs {
+  font-family: var(--font-mono);
+  color: var(--text);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  border: none;
+  background: transparent;
+  color: var(--text-subtle);
+  cursor: pointer;
+  padding: 0;
+}
+
+.copyBtn:hover {
+  background: var(--bg-sunken);
+  color: var(--text);
+}
+
+.copyBtn:disabled {
+  cursor: default;
+  color: var(--accent);
+}
+
+.copyBtn svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+
+.copiedFlash {
+  font-size: 10px;
+  color: var(--accent);
+  margin-left: 2px;
+}
+
+.detailMeta {
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+  padding: var(--space-3) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.descriptionWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.description {
+  /* Keep DESC_COLLAPSED_MAX in CommitDetail.tsx in sync with this height. */
+  max-height: 140px;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.descriptionExpanded {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.descToggle {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 2px 0;
+}
+
+.descToggle:hover {
+  text-decoration: underline;
+}
+
+.collaborators {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.collaborator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 11px;
+  min-width: 0;
+}
+
+.collabRole {
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 9px;
+  font-weight: 600;
+  flex-shrink: 0;
+  width: 78px;
+}
+
+/* Same reason as the email beside it: the commit-detail pane is one half of
+   a splitter and gets genuinely narrow, and a `nowrap` name with no overflow
+   would hold the row open at its full width. */
+.collabName {
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+/* Gives ground before the name does: an address is recognisable from its
+   start, a display name less so. */
+.collabEmail {
+  color: var(--text-subtle);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.splitWrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.fileList {
+  background: var(--bg-elev);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.fileHeader {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.fileItem:hover {
+  background: var(--bg-sunken);
+}
+
+.fileItemActive {
+  background: var(--accent-bg);
+  border-left-color: var(--accent);
+}
+
+.fileName {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.statusBadge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  flex-shrink: 0;
+  color: var(--badge-fg);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.statusAdded {
+  background: var(--badge-added);
+}
+
+.statusModified {
+  background: var(--badge-modified);
+}
+
+.statusDeleted {
+  background: var(--badge-deleted);
+}
+
+.statusRenamed {
+  background: var(--badge-renamed);
+}
+
+.statusCopied {
+  background: var(--badge-added);
+}
+
+.diffWrap {
+  overflow: auto;
+  min-width: 0;
+  height: 100%;
+}
+
+.diffEmpty,
+.diffLoading {
+  padding: var(--space-5);
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.fileFilterRow {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.fileFilterInput {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 11px;
+  padding: 4px 8px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+}
+
+.fileEmpty {
+  padding: var(--space-3);
+  font-size: 11px;
+  color: var(--text-muted);
+}

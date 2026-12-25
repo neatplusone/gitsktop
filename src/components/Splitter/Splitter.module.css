@@ -1,0 +1,45 @@
+.root {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+.rootHorizontal {
+  grid-template-rows: 1fr;
+}
+
+.firstPane,
+.secondPane {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.handle {
+  background: var(--border);
+  cursor: col-resize;
+  width: 4px;
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+.handle:hover,
+.handleDragging {
+  background: var(--accent);
+}
+
+.handle::after {
+  content: "";
+  position: absolute;
+  inset: 0 -3px;
+}
+
+.handle:focus-visible {
+  background: var(--accent);
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}

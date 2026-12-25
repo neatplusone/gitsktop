@@ -1,0 +1,116 @@
+[
+  {
+    "version": "0.1.40",
+    "date": "2026-12-25",
+    "notes": [
+      "Tags are recognised when they are a commit's first or only label, and branch labels no longer start with a stray bracket",
+      "The slider for comparing pictures lines up with the dividing line all the way to both ends",
+      "The selected commit stays highlighted while the pointer is over it"
+    ]
+  },
+  {
+    "version": "0.1.39",
+    "date": "2026-12-25",
+    "notes": [
+      "Adding a second push URL keeps the first. Before, the new address could become the only one, so pushes stopped reaching the main server while still reporting success. If you added a mirror in Repository settings, check that both addresses are listed there",
+      "The right-click menu on a branch works with the mouse again: Merge, Rebase, Compare, Rename, Copy and Delete did nothing when clicked",
+      "History rows are back to their normal height with the commit graph on"
+    ]
+  },
+  {
+    "version": "0.1.38",
+    "date": "2026-12-25",
+    "notes": [
+      "The window no longer opens many times larger than your screen. On scaled Wayland screens its saved size could grow on every restart; a saved size that no screen can show is now shrunk to fit before the window opens"
+    ]
+  },
+  {
+    "version": "0.1.37",
+    "date": "2026-12-24",
+    "notes": [
+      "Gitsktop no longer keeps a CPU core busy from the moment it starts. The Bulk add dialog was redrawing itself without end, even while closed",
+      "After a bulk add finishes, the workspaces refresh once instead of over and over until you reopened the dialog or restarted"
+    ]
+  },
+  {
+    "version": "0.1.36",
+    "date": "2026-12-16",
+    "notes": [
+      "A repository's git hooks no longer run by default. Options → Git hooks chooses Off (the default), Ask or On, and a banner lists the hooks a repository carries, where they come from, and lets you read each one",
+      "With Ask, you allow a repository's hooks as they are: if a pull or anything else changes them, they stop running and the banner asks again. Gitsktop runs a copy of what you allowed, so changed files can't run under an old allow",
+      "A repository's own core.fsmonitor, which git runs on every status, is blocked until allowed, whatever the hooks setting",
+      "Git hooks… in the Repository menu can also run a repository's hooks for just the next commit or push",
+      "Git LFS keeps uploading large files while a repository's hooks are blocked, through Gitsktop's own copy of its hooks",
+      "Hooks set up in your own global git config keep running without asking"
+    ]
+  },
+  {
+    "version": "0.1.35",
+    "date": "2026-12-03",
+    "notes": [
+      "Tags have a Push tag action, and a tag that moved locally can replace the remote one with Force push tag, which won't overwrite a tag that moved again meanwhile",
+      "Push all now sends new annotated tags, like a single-repository Push"
+    ]
+  },
+  {
+    "version": "0.1.34",
+    "date": "2026-11-03",
+    "notes": [
+      "Browser sign-in no longer borrows git-credential-oauth's app in builds without one of their own; those builds offer a token or your own OAuth app instead, also when Accounts, reauth or Publish ask for browser sign-in directly",
+      "Existing sign-ins keep refreshing with the app that issued them, and an older Forgejo or Gitea sign-in whose app wasn't recorded retries with the app that issued it",
+      "Older GitHub sign-ins are checked once to tell whether their token came from Gitsktop's app, and Identities says so",
+      "\"Repository not found\" from GitHub now mentions organization app approval, names the token's app and links to its access page"
+    ]
+  },
+  {
+    "version": "0.1.33",
+    "date": "2026-11-02",
+    "notes": [
+      "Fetch and pull no longer fail with \"unable to read askpass response\" when the workspace's default identity is a name and email with no account: the account you signed in with for that host answers instead",
+      "Cloning with a deleted or account-less identity selected falls back to your signed-in account for the host",
+      "When Gitsktop has no credential to give git, the audit log now says which identity and why",
+      "Identities show which host each account signs in to, and mark name-and-email identities as having no account",
+      "Identical name-and-email identities are merged into one, and adding the same one again reuses it",
+      "Rebase, squash, reorder, cherry-pick, revert and merge refuse up front when git has no name and email to commit with, instead of stopping halfway and showing the conflict banner"
+    ]
+  },
+  {
+    "version": "0.1.32",
+    "date": "2026-11-01",
+    "notes": [
+      "A force push to a deleted repository now says the repository is missing and offers to create it, instead of blaming the connection",
+      "A force push refused as out of date now explains why and offers a normal push",
+      "Pushes go to the remote chosen when you started them, even if the config changes while one is running",
+      "Dragging a squash across branches is refused",
+      "Two diff layout fixes"
+    ]
+  },
+  {
+    "version": "0.1.31",
+    "date": "2026-11-01",
+    "notes": [
+      "Git LFS: a banner when git-lfs is missing, Track with LFS on large files, and a settings tab",
+      "Split diffs, expand context, find in diff, whitespace control, and swipe, onion and difference image modes",
+      "Submodule recursion, SSH passphrase and new-host prompts, progress on push, pull and fetch",
+      "Update from default branch, create a branch from any commit, fork when a push is denied",
+      "Ignore a failing commit hook for one commit, sign-off, commit templates, emoji autocomplete, drag to cherry-pick, squash or reorder",
+      "Credentials now go only to the exact server an operation talks to, so a separate LFS host or a private second remote may need its own sign-in",
+      "Zoom with Ctrl+=, Ctrl+- and Ctrl+0, remembered between launches",
+      "New shortcuts: Ctrl+T repositories, Ctrl+B branches, Ctrl+G commit summary, Ctrl+9 and Ctrl+8 to resize the sidebar",
+      "The window comes back at the size and position you left it",
+      "Recent repositories in the repository menu and Ctrl+K",
+      "Optional desktop notifications, an Accessibility tab, hide on close and absolute dates",
+      "Open with… for one-off editors, and Discard all and Stash all in the Repository menu",
+      "A practice repository with a step-by-step panel, from the Help menu",
+      "Offers a restart if the window stops responding"
+    ]
+  },
+  {
+    "version": "0.1.30",
+    "date": "2026-10-30",
+    "notes": [
+      "Offer to create the repository when a push says it isn't there",
+      "Explain refused pushes, and stop sign-in silently changing OAuth app"
+    ]
+  }
+]

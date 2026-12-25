@@ -1,0 +1,83 @@
+/* Every colour here names a token with no literal fallback. A hardcoded
+ * fallback inside a custom-property lookup is invisible when the token does
+ * not exist: the colour renders, silently ignores the theme, and nothing ever
+ * reports it. That is exactly how the warning and success colours sat
+ * undefined in four components until a sweep went looking. */
+
+/* Uncommitted work. A filled dot rather than a count: the number of changed
+ * files is a detail the Changes tab owns, and at 11px a two-digit count reads
+ * as noise on every row that happens to be mid-edit. */
+.dirty {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warn);
+}
+
+/* A conflict is a stop sign, not a status. It takes the dot's place. */
+.conflict {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.divergence {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.branch {
+  /* `min-width: 0` plus `flex: 0 1 auto` is what lets the branch give way
+   * first when the row is tight. The repository's own name is what someone
+   * scans for, so it must not be the thing truncated to make room for a long
+   * branch name. 64px is what a 240px sidebar can spare once the name's own
+   * 84px floor, the pin, the visibility badge and the divergence counts have
+   * had theirs. On a crowded row it shrinks below even that, which is the
+   * intended order of sacrifice; the full branch is in the title attribute
+   * either way. */
+  flex: 0 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 64px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.branchName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Detached HEAD is not a branch, and reading it as one is how people lose
+ * commits. Warn-toned so it does not blend into the ordinary branch label. */
+.detached {
+  color: var(--warn);
+  font-style: italic;
+}

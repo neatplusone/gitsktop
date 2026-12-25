@@ -1,0 +1,392 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+}
+
+.modal {
+  width: 640px;
+  max-width: 94vw;
+  max-height: 86vh;
+  background: var(--bg-elev);
+  color: var(--text);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elev);
+}
+
+.tab {
+  padding: var(--space-2) var(--space-4);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tabActive {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+.body {
+  padding: var(--space-4) var(--space-5);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toggleRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.toggleLabel {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.toggleHint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.toggleSwitch {
+  width: 36px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  border: none;
+}
+
+.toggleSwitch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s ease;
+}
+
+.toggleSwitchOn {
+  background: var(--accent);
+}
+
+.toggleSwitchOn::after {
+  left: 18px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-sunken);
+  border-top: 1px solid var(--border);
+}
+
+.shortcut {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--text-muted);
+}
+
+.btnPrimary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btnPrimary:hover {
+  background: var(--add-fg);
+  border-color: var(--add-fg);
+}
+
+.stubCopy {
+  padding: var(--space-3);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.stubCopy p {
+  margin: 0;
+}
+
+.stubCopy code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--bg-elev);
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.stubCopyMuted {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.paneFrame {
+  /* Edge-to-edge: pull the pane out of the body's horizontal padding so the
+   * border lines reach the modal sides. The negative top margin also flushes
+   * the pane against the modal body's top — without it, the body's space-4
+   * top padding leaves a ghost gap above the AccountsPane sub-tabs row. */
+  margin: calc(-1 * var(--space-4)) calc(-1 * var(--space-5)) 0
+    calc(-1 * var(--space-5));
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.actionRow {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.editorList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editorRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.editorRowSpaced {
+  margin-top: 4px;
+}
+
+.editorRowName {
+  flex: 1;
+}
+
+.editorRowCmd {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.editorRowTag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 4px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.pickerBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pickerSelect {
+  font-size: 12px;
+  padding: 4px 8px;
+  background: var(--bg-sunken);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  max-width: 100%;
+  width: fit-content;
+  min-width: 280px;
+  cursor: pointer;
+}
+
+.pickerSelect:focus {
+  outline: 1px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.pickerResolvedPath {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  padding-left: 2px;
+  word-break: break-all;
+}
+
+.customEditorBox {
+  display: flex;
+  gap: 8px;
+  padding-left: 22px;
+}
+
+.customEditorInput {
+  flex: 1;
+  font-size: 11px;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+}
+
+.customEditorBtn {
+  font-size: 11px;
+  padding: 4px 10px;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text);
+}
+
+.customEditorBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.themeRow {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.themeBtn {
+  padding: 6px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-elev);
+  border: none;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.themeBtn:last-child {
+  border-right: none;
+}
+
+.themeBtn:hover:not(.themeBtnActive) {
+  color: var(--text);
+  background: var(--bg-sunken);
+}
+
+.themeBtnActive {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Diff font family + size, side by side: the family is the long field and
+ * the size a narrow spinner, so they read as one setting. */
+.fontRow {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.fontInput {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.fontSizeInput {
+  width: 64px;
+  flex: none;
+  font: inherit;
+  font-size: 12px;
+  padding: 3px 6px;
+  background: var(--bg-elev);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
