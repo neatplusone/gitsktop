@@ -22,6 +22,8 @@ const GROUPS: Group[] = [
     items: [
       { keys: "Ctrl+K", label: "Search repositories in every workspace" },
       { keys: "Ctrl+T", label: "Show the repository list" },
+      { keys: "Ctrl+Click", label: "Pick several repositories in the sidebar" },
+      { keys: "Shift+Click", label: "Pick a range of repositories in the sidebar" },
       { keys: "Ctrl+N", label: "New repository…" },
       { keys: "Ctrl+O", label: "Add local repository…" },
       { keys: "Ctrl+Shift+O", label: "Clone repository…" },

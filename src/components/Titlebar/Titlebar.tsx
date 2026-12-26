@@ -4,6 +4,7 @@ import { getCurrentWebviewWindow } from "@tauri-apps/api/webviewWindow";
 import { getCurrentWebview } from "@tauri-apps/api/webview";
 import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { openUrl, openPath } from "@tauri-apps/plugin-opener";
+import { useOpenWorkspaceFolder } from "../../hooks/useOpenWorkspaceFolder";
 import { api, appErrorMessage } from "../../api";
 import { useWorkspaces } from "../../contexts/WorkspaceContext";
 import { useEffectiveEditor } from "../../hooks/useEffectiveEditor";
@@ -183,7 +184,7 @@ async function safeCall(name: string, fn: () => Promise<unknown>) {
 
 export function Titlebar() {
   const { openPreferences, prefs, updatePrefs, loading: prefsLoading } = usePreferences();
-  const { activeRepoPath, ensureWorkspace, addRepoToWorkspaceById, openRepo } =
+  const { activeWorkspace, activeRepoPath, ensureWorkspace, addRepoToWorkspaceById, openRepo } =
     useWorkspaces();
   const updates = useUpdates();
   const editor = useEffectiveEditor(activeRepoPath);
@@ -225,6 +226,7 @@ export function Titlebar() {
   const { featureBlockedReason } = useGitHealth();
   const worktreesBlocked = featureBlockedReason("worktrees");
   const { showError } = useToast();
+  const openWorkspaceFolder = useOpenWorkspaceFolder();
   const [isMaximized, setIsMaximized] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [openMenu, setOpenMenu] = useState<{
@@ -376,7 +378,10 @@ export function Titlebar() {
   };
 
   const handleShowInFileManager = async () => {
-    if (!activeRepoPath) return;
+    if (!activeRepoPath) {
+      if (activeWorkspace) await openWorkspaceFolder(activeWorkspace);
+      return;
+    }
     try {
       await openPath(activeRepoPath);
     } catch (e) {
@@ -863,8 +868,10 @@ export function Titlebar() {
           onClick: handleOpenInBrowser,
         },
         {
-          label: "Show in file manager",
-          disabled: !repoActive,
+          label: repoActive
+            ? "Show in file manager"
+            : "Open workspace folder",
+          disabled: !repoActive && !activeWorkspace?.repositories.length,
           onClick: handleShowInFileManager,
         },
         {

@@ -15,7 +15,7 @@
  */
 
 import type { Uuid, Workspace } from "../types";
-import { joinRepoPath } from "./path";
+import { dirname, joinRepoPath } from "./path";
 
 const FORBIDDEN = /[<>:"|?*\\\u0000-\u001f]/;
 const RESERVED = new Set([
@@ -99,6 +99,31 @@ export function isInWorkspaceFolder(
 ): boolean {
   const dir = workspaceFolderPath(baseDir, folder);
   return dir !== null && parentOf(repoPath) === norm(dir);
+}
+
+/**
+ * The folder to show for a workspace: its own when a checkout is in there, else
+ * the one holding most of its checkouts, the first on a tie. Null for an empty
+ * workspace. Going by the checkouts matters because a workspace folder is only
+ * a setting: nothing creates it until something is cloned or moved there.
+ */
+export function workspaceDirOnDisk(
+  workspace: Pick<Workspace, "folder" | "repositories">,
+  baseDir: string | null
+): string | null {
+  const paths = workspace.repositories.map((r) => r.path);
+  const own = workspaceFolderPath(baseDir, workspace.folder);
+  if (own && paths.some((p) => norm(p).startsWith(`${norm(own)}/`))) return own;
+  const counts = new Map<string, { dir: string; n: number }>();
+  for (const p of paths) {
+    const key = parentOf(p);
+    const seen = counts.get(key);
+    if (seen) seen.n++;
+    else counts.set(key, { dir: dirname(p), n: 1 });
+  }
+  let best: { dir: string; n: number } | null = null;
+  for (const c of counts.values()) if (!best || c.n > best.n) best = c;
+  return best?.dir ?? null;
 }
 
 /**

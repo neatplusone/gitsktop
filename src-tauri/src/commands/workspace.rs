@@ -736,48 +736,69 @@ pub fn set_workspace_default_identity(
 }
 
 #[tauri::command]
-pub fn move_repo_between_workspaces(
+pub fn move_repos_between_workspaces(
     state: State<'_, ConfigState>,
     from_workspace_id: Uuid,
     to_workspace_id: Uuid,
-    path: PathBuf,
+    paths: Vec<PathBuf>,
 ) -> AppResult<()> {
     with_config(&state, |cfg| {
         if from_workspace_id == to_workspace_id {
             return Ok(());
         }
-        let from_idx = cfg
-            .workspaces
-            .iter()
-            .position(|w| w.id == from_workspace_id)
-            .ok_or_else(|| AppError::WorkspaceNotFound(from_workspace_id.to_string()))?;
-        let to_idx = cfg
-            .workspaces
-            .iter()
-            .position(|w| w.id == to_workspace_id)
-            .ok_or_else(|| AppError::WorkspaceNotFound(to_workspace_id.to_string()))?;
-        let repo_pos = cfg.workspaces[from_idx]
-            .repositories
-            .iter()
-            .position(|r| r.path == path)
-            .ok_or_else(|| AppError::RepoNotFound(path.display().to_string()))?;
-        // dedupe: if already in destination, just remove from source
-        let already_in_dest = cfg.workspaces[to_idx]
-            .repositories
-            .iter()
-            .any(|r| r.path == path);
-        let removed = cfg.workspaces[from_idx].repositories.remove(repo_pos);
-        if !already_in_dest {
-            cfg.workspaces[to_idx].repositories.push(removed);
-        }
-        config::append_audit(&format!(
-            "workspace.move_repo {} {} -> {}",
-            path.display(),
+        reassign_repos(
+            &mut cfg.workspaces,
             from_workspace_id,
-            to_workspace_id
-        ))?;
+            to_workspace_id,
+            &paths,
+        )?;
+        for path in &paths {
+            config::append_audit(&format!(
+                "workspace.move_repo {} {} -> {}",
+                path.display(),
+                from_workspace_id,
+                to_workspace_id
+            ))?;
+        }
         Ok(())
     })
+}
+
+/// Hand `paths` from one workspace to another, in the order given. Refuses
+/// before touching anything if either workspace or any path is unknown.
+fn reassign_repos(
+    workspaces: &mut [Workspace],
+    from: Uuid,
+    to: Uuid,
+    paths: &[PathBuf],
+) -> AppResult<()> {
+    let index_of = |id: Uuid| {
+        workspaces
+            .iter()
+            .position(|w| w.id == id)
+            .ok_or_else(|| AppError::WorkspaceNotFound(id.to_string()))
+    };
+    let (from_idx, to_idx) = (index_of(from)?, index_of(to)?);
+    if let Some(missing) = paths
+        .iter()
+        .find(|p| !workspaces[from_idx].repositories.iter().any(|r| &r.path == *p))
+    {
+        return Err(AppError::RepoNotFound(missing.display().to_string()));
+    }
+    for path in paths {
+        let source = &mut workspaces[from_idx].repositories;
+        // Absent only when the same path was listed twice.
+        let Some(pos) = source.iter().position(|r| &r.path == path) else {
+            continue;
+        };
+        let moved = source.remove(pos);
+        // Already listed there: the destination's own entry and settings win.
+        let dest = &mut workspaces[to_idx].repositories;
+        if !dest.iter().any(|r| &r.path == path) {
+            dest.push(moved);
+        }
+    }
+    Ok(())
 }
 
 /// One repository found by `discover_git_repos`. `origin_url` and `head_ref`
@@ -1071,6 +1092,28 @@ mod repo_order_tests {
 
     fn order(paths: &[&str]) -> Vec<PathBuf> {
         paths.iter().map(PathBuf::from).collect()
+    }
+
+    #[test]
+    fn several_repos_move_together_with_their_settings() {
+        let mut all = [workspace(&["/a", "/b", "/c"]), workspace(&["/x", "/c"])];
+        let (from, to) = (all[0].id, all[1].id);
+        reassign_repos(&mut all, from, to, &order(&["/a", "/c"])).unwrap();
+        assert_eq!(paths(&all[0]), ["/b"]);
+        assert_eq!(paths(&all[1]), ["/x", "/c", "/a"]);
+        assert_eq!(
+            all[1].repositories[2].display_alias.as_deref(),
+            Some("alias of /a")
+        );
+    }
+
+    #[test]
+    fn one_unknown_repo_stops_the_whole_move() {
+        let mut all = [workspace(&["/a", "/b"]), workspace(&[])];
+        let (from, to) = (all[0].id, all[1].id);
+        assert!(reassign_repos(&mut all, from, to, &order(&["/a", "/gone"])).is_err());
+        assert_eq!(paths(&all[0]), ["/a", "/b"]);
+        assert!(paths(&all[1]).is_empty());
     }
 
     #[test]

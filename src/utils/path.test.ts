@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { basename, joinRepoPath, toForwardSlashes } from "./path";
+import { basename, dirname, joinRepoPath, toForwardSlashes } from "./path";
+
+describe("dirname", () => {
+  it.each([
+    ["/home/me/repo", "/home/me"],
+    ["/home/me/repo/", "/home/me"],
+    ["/repo", "/"],
+    ["C:\\Users\\Me\\repo", "C:\\Users\\Me"],
+    ["C:\\repo", "C:\\"],
+  ])("%s is in %s", (path, dir) => expect(dirname(path)).toBe(dir));
+});
 
 describe("joinRepoPath", () => {
   it("joins with a forward slash on a POSIX repo path", () => {

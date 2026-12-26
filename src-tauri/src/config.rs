@@ -980,7 +980,7 @@ pub fn restore_after_failed_save(cfg: &mut Config, snapshot: Config, error: &App
 
 /// Repoint every workspace's entry for `old_path` at `new_path`, returning how
 /// many workspaces listed it. A workspace already listing `new_path` keeps that
-/// entry and loses the old one, the same way `move_repo_between_workspaces`
+/// entry and loses the old one, the same way `move_repos_between_workspaces`
 /// dedupes, so a path is never listed twice.
 pub fn repoint_repo(cfg: &mut Config, old_path: &Path, new_path: &Path) -> usize {
     let mut hit = 0;

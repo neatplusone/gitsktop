@@ -5,7 +5,8 @@ import { api, appErrorMessage } from "../../api";
 import { useWorkspaces } from "../../contexts/WorkspaceContext";
 import { useUI } from "../../contexts/UIContext";
 import { useToast } from "../../contexts/ToastContext";
-import { useMoveRepoToWorkspace } from "../../hooks/useMoveRepoToWorkspace";
+import { useMoveReposToWorkspace } from "../../hooks/useMoveReposToWorkspace";
+import { useOpenWorkspaceFolder } from "../../hooks/useOpenWorkspaceFolder";
 import { PromptModal } from "../PromptModal/PromptModal";
 import { ContextMenu } from "../ContextMenu/ContextMenu";
 import { REPO_DRAG_MIME } from "../Sidebar/Sidebar";
@@ -47,7 +48,8 @@ export function WorkspaceRail() {
     reorderWorkspaces,
     refresh,
   } = useWorkspaces();
-  const moveRepoToWorkspace = useMoveRepoToWorkspace();
+  const moveReposToWorkspace = useMoveReposToWorkspace();
+  const openWorkspaceFolder = useOpenWorkspaceFolder();
   const { openWorkspaceDelete } = useUI();
   const { showError } = useToast();
   const [createPromptOpen, setCreatePromptOpen] = useState(false);
@@ -210,7 +212,8 @@ export function WorkspaceRail() {
                 }
                 if (!isRepoDrag(e.dataTransfer.types)) return;
                 e.preventDefault();
-                e.dataTransfer.dropEffect = "move";
+                // Ctrl held from picking rows: only "copy" is accepted then.
+                e.dataTransfer.dropEffect = e.ctrlKey ? "copy" : "move";
                 setDragOverId(w.id);
               }}
               onDragEnter={(e) => {
@@ -255,12 +258,12 @@ export function WorkspaceRail() {
                 const raw = e.dataTransfer.getData(REPO_DRAG_MIME);
                 if (!raw) return;
                 try {
-                  const { fromWorkspaceId, path } = JSON.parse(raw) as {
+                  const { fromWorkspaceId, paths } = JSON.parse(raw) as {
                     fromWorkspaceId: string;
-                    path: string;
+                    paths: string[];
                   };
                   if (fromWorkspaceId === w.id) return;
-                  await moveRepoToWorkspace(fromWorkspaceId, w.id, path);
+                  await moveReposToWorkspace(fromWorkspaceId, w.id, paths);
                 } catch (err) {
                   showError(appErrorMessage(err));
                 }
@@ -335,6 +338,12 @@ export function WorkspaceRail() {
                     : `Fetch all repos (${repoCount})`,
                 disabled: noRepos || fetching,
                 onClick: () => void handleFetchAll(w),
+              },
+              {
+                label: "Open workspace folder",
+                disabled: noRepos,
+                title: noRepos ? "No repositories in this workspace yet" : undefined,
+                onClick: () => void openWorkspaceFolder(w),
               },
               {
                 label: noRepos

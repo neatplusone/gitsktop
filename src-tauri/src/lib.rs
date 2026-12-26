@@ -163,7 +163,7 @@ pub fn run() {
             commands::workspace::set_workspace_logo,
             commands::workspace::add_repo_to_workspace,
             commands::workspace::remove_repo_from_workspace,
-            commands::workspace::move_repo_between_workspaces,
+            commands::workspace::move_repos_between_workspaces,
             commands::workspace::relocate_repo,
             commands::workspace::set_workspace_folder,
             commands::workspace::preflight_repo_move,

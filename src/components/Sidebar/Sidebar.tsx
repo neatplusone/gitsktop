@@ -35,7 +35,9 @@ import styles from "./Sidebar.module.css";
 import { isInWorkspaceFolder } from "../../utils/workspaceFolder";
 import { basename } from "../../utils/path";
 import { useRepoStatuses } from "../../contexts/RepoStatusesContext";
-import { useMoveRepoToWorkspace } from "../../hooks/useMoveRepoToWorkspace";
+import { useMoveReposToWorkspace } from "../../hooks/useMoveReposToWorkspace";
+import { useEscapeKey } from "../../hooks/useEscapeKey";
+import { clickSelect, NO_SELECTION } from "../../utils/repoSelection";
 import { RepoStatusBadges } from "../RepoStatusBadges/RepoStatusBadges";
 
 export const REPO_DRAG_MIME = "application/x-gitsktop-repo";
@@ -68,7 +70,7 @@ export function Sidebar() {
     reorderRepos,
     refresh,
   } = useWorkspaces();
-  const moveRepoToWorkspace = useMoveRepoToWorkspace();
+  const moveReposToWorkspace = useMoveReposToWorkspace();
   const {
     status,
     refreshChanges,
@@ -130,7 +132,9 @@ export function Sidebar() {
   const activeRepoOverrideId =
     (activeRepoPath ? repos.find((r) => r.path === activeRepoPath) : undefined)
       ?.identity_override_id ?? null;
-  const [draggingPath, setDraggingPath] = useState<string | null>(null);
+  const [draggingPaths, setDraggingPaths] = useState<string[]>([]);
+  const [selection, setSelection] = useState(NO_SELECTION);
+  useEffect(() => setSelection(NO_SELECTION), [activeWorkspaceId]);
   // `over` is the row under the cursor, which is not always the row the line
   // is on: over a parent, the line can sit under its last worktree.
   const [dropLine, setDropLine] = useState<{
@@ -197,6 +201,27 @@ export function Sidebar() {
     // after the filter and sort so all three compose.
     checkoutInfos
   );
+
+  // Only rows on screen: a filter, or a repository leaving the workspace, must
+  // not leave a hidden one inside the next move.
+  const selectedPaths = repoRows
+    .map((row) => row.repo.path)
+    .filter((p) => selection.paths.includes(p));
+  // The menu has its own Escape, and closing it should keep the selection.
+  useEscapeKey(selectedPaths.length > 0 && !repoCtx, () =>
+    setSelection(NO_SELECTION)
+  );
+
+  const moveToWorkspace = (toWorkspaceId: string, paths: string[]) => {
+    if (!activeWorkspaceId) return;
+    moveReposToWorkspace(activeWorkspaceId, toWorkspaceId, paths).catch((e) =>
+      showError(appErrorMessage(e))
+    );
+  };
+
+  // Several rows only drop on a workspace: they need not sit together, so there
+  // is no one place in the list for them to land.
+  const draggingPath = draggingPaths.length === 1 ? draggingPaths[0]! : null;
 
   // Null while a filter is on: hiding a parent promotes its worktrees to the
   // top level, so a drop accepted there could vanish when the filter clears.
@@ -607,21 +632,42 @@ export function Sidebar() {
             <ul
               key={activeWorkspaceId ?? ""}
               ref={repoListRef}
-              className={`${styles.repoList} ${draggingPath ? styles.repoListDragging : ""}`}
+              className={`${styles.repoList} ${draggingPaths.length > 0 ? styles.repoListDragging : ""}`}
             >
               {repoRows.map(({ repo: r, depth }) => {
                 const isActive = r.path === activeRepoPath;
+                const isSelected = selectedPaths.includes(r.path);
+                // While rows are picked, only they are filled in. The open one
+                // may have been left out, and must not look like it's going.
+                const rowClass = isSelected
+                  ? styles.repoItemSelected
+                  : isActive && selectedPaths.length > 0
+                    ? styles.repoItemActiveUnselected
+                    : "";
                 const linePos = dropLine?.path === r.path ? dropLine.pos : null;
                 return (
                   <li
                     key={r.path}
-                    className={`${styles.repoItem} ${depth > 0 ? styles.repoItemNested : ""} ${isActive ? styles.repoItemActive : ""} ${draggingPath === r.path ? styles.repoItemDragging : ""}`}
+                    className={`${styles.repoItem} ${depth > 0 ? styles.repoItemNested : ""} ${isActive ? styles.repoItemActive : ""} ${rowClass} ${draggingPaths.includes(r.path) ? styles.repoItemDragging : ""}`}
                     draggable
                     data-reorder-before={linePos === "before" ? "true" : undefined}
                     data-reorder-after={linePos === "after" ? "true" : undefined}
-                    onClick={() => setActiveRepoPath(r.path)}
+                    data-selected={isSelected ? "true" : undefined}
+                    onClick={(e) => {
+                      if (e.ctrlKey || e.metaKey || e.shiftKey) {
+                        const range = e.shiftKey;
+                        const rows = repoRows.map((row) => row.repo.path);
+                        setSelection((cur) =>
+                          clickSelect(cur, rows, activeRepoPath, r.path, range)
+                        );
+                        return;
+                      }
+                      setSelection(NO_SELECTION);
+                      setActiveRepoPath(r.path);
+                    }}
                     onContextMenu={(e) => {
                       e.preventDefault();
+                      if (!isSelected) setSelection(NO_SELECTION);
                       setRepoCtx({ repo: r, x: e.clientX, y: e.clientY });
                     }}
                     onDragStart={(e) => {
@@ -632,23 +678,30 @@ export function Sidebar() {
                         e.preventDefault();
                         return;
                       }
-                      e.dataTransfer.effectAllowed = "move";
+                      const paths = isSelected ? selectedPaths : [r.path];
+                      if (!isSelected) setSelection(NO_SELECTION);
+                      // Ctrl is often still down from picking the rows, which
+                      // makes the system offer a copy. It is a move either way.
+                      e.dataTransfer.effectAllowed = "copyMove";
                       e.dataTransfer.setData(
                         REPO_DRAG_MIME,
                         JSON.stringify({
                           fromWorkspaceId: activeWorkspaceId,
-                          path: r.path,
+                          paths,
                         })
                       );
-                      e.dataTransfer.setData("text/plain", r.path);
+                      e.dataTransfer.setData("text/plain", paths.join("\n"));
                       const ghost = document.createElement("div");
                       ghost.className = styles.repoDragGhost ?? "";
-                      ghost.textContent = r.display_alias ?? basename(r.path);
+                      ghost.textContent =
+                        paths.length > 1
+                          ? `${paths.length} repositories`
+                          : r.display_alias ?? basename(r.path);
                       setDragGhost(e.dataTransfer, ghost, 12, 12);
-                      setDraggingPath(r.path);
+                      setDraggingPaths(paths);
                     }}
                     onDragEnd={() => {
-                      setDraggingPath(null);
+                      setDraggingPaths([]);
                       setDropLine(null);
                     }}
                     onDragEnter={(e) => onRowDragOver(e, r.path)}
@@ -754,6 +807,42 @@ export function Sidebar() {
           onClose={() => setRepoCtx(null)}
           items={(() => {
             const repoPath = repoCtx.repo.path;
+            const otherWorkspaces = workspaces.filter(
+              (w) => w.id !== activeWorkspaceId
+            );
+            if (selectedPaths.length > 1 && selectedPaths.includes(repoPath)) {
+              const count = selectedPaths.length;
+              return [
+                {
+                  label: `Move ${count} repositories to workspace`,
+                  disabled: otherWorkspaces.length === 0,
+                  submenu: otherWorkspaces.map((w) => ({
+                    label: w.name,
+                    onClick: () => moveToWorkspace(w.id, selectedPaths),
+                  })),
+                },
+                {
+                  label: `Move ${count} into workspace folder…`,
+                  disabled: selectedPaths.every((p) =>
+                    isInWorkspaceFolder(p, reposBaseDir, activeWorkspace?.folder ?? null)
+                  ),
+                  onClick: () => {
+                    if (activeWorkspaceId) {
+                      openRepoMove({
+                        workspaceId: activeWorkspaceId,
+                        paths: selectedPaths,
+                      });
+                    }
+                  },
+                },
+                { separator: true },
+                {
+                  label: "Clear selection",
+                  shortcut: "Esc",
+                  onClick: () => setSelection(NO_SELECTION),
+                },
+              ];
+            }
             const repoName = basename(repoPath);
             // The row's repository, which need not be the active one.
             const editor = resolveEditor(
@@ -814,18 +903,11 @@ export function Sidebar() {
                 // drop handler performs. Keyboard- and touch-reachable, and
                 // the only route when the rail is scrolled out of reach.
                 label: "Move to workspace",
-                disabled: !activeWorkspaceId || workspaces.length < 2,
-                submenu: workspaces
-                  .filter((w) => w.id !== activeWorkspaceId)
-                  .map((w) => ({
-                    label: w.name,
-                    onClick: () => {
-                      if (!activeWorkspaceId) return;
-                      moveRepoToWorkspace(activeWorkspaceId, w.id, repoPath).catch(
-                        (e) => showError(appErrorMessage(e))
-                      );
-                    },
-                  })),
+                disabled: !activeWorkspaceId || otherWorkspaces.length === 0,
+                submenu: otherWorkspaces.map((w) => ({
+                  label: w.name,
+                  onClick: () => moveToWorkspace(w.id, [repoPath]),
+                })),
               },
               {
                 // Explicit, previewed, and every workspace listing the repo

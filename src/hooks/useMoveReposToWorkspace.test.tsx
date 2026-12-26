@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { renderHook } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useMoveRepoToWorkspace } from "./useMoveRepoToWorkspace";
+import { useMoveReposToWorkspace } from "./useMoveReposToWorkspace";
 
 const move = vi.fn();
 const showInfo = vi.fn();
@@ -25,27 +25,40 @@ vi.mock("../contexts/WorkspaceContext", () => ({
       { id: "foldered", name: "XLeaks", folder: "XLeaks" },
       { id: "flat", name: "Flat", folder: null },
     ],
-    moveRepoBetweenWorkspaces: move,
+    moveReposBetweenWorkspaces: move,
   }),
 }));
 
-describe("useMoveRepoToWorkspace", () => {
+describe("useMoveReposToWorkspace", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     move.mockResolvedValue(undefined);
   });
 
-  const run = (to: string, path: string) =>
-    renderHook(() => useMoveRepoToWorkspace()).result.current("from", to, path);
+  const run = (to: string, ...paths: string[]) =>
+    renderHook(() => useMoveReposToWorkspace()).result.current("from", to, paths);
 
   it("offers the move when the files are outside the workspace's folder, and moves nothing", async () => {
     await run("foldered", "/base/Browsers/repo");
-    expect(move).toHaveBeenCalledWith("from", "foldered", "/base/Browsers/repo");
+    expect(move).toHaveBeenCalledWith("from", "foldered", ["/base/Browsers/repo"]);
     expect(openRepoMove).not.toHaveBeenCalled();
     showInfo.mock.calls[0]![1].onClick();
     expect(openRepoMove).toHaveBeenCalledWith({
       workspaceId: "foldered",
       paths: ["/base/Browsers/repo"],
+    });
+  });
+
+  it("offers only the ones outside the folder when several move", async () => {
+    await run("foldered", "/base/XLeaks/in", "/base/a", "/base/b");
+    expect(move).toHaveBeenCalledTimes(1);
+    expect(showInfo.mock.calls[0]![0]).toBe(
+      "3 repositories are now in XLeaks, but the files of 2 stayed where they were."
+    );
+    showInfo.mock.calls[0]![1].onClick();
+    expect(openRepoMove).toHaveBeenCalledWith({
+      workspaceId: "foldered",
+      paths: ["/base/a", "/base/b"],
     });
   });
 

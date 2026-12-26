@@ -34,6 +34,16 @@ export function toForwardSlashes(p: string): string {
   return p.replace(/\\/g, "/");
 }
 
+/** The folder containing `p`, in the path's own spelling so it can be opened. */
+export function dirname(p: string): string {
+  const trimmed = p.replace(/[\\/]+$/, "");
+  const i = Math.max(trimmed.lastIndexOf("/"), trimmed.lastIndexOf("\\"));
+  if (i < 0) return trimmed;
+  // A root keeps its separator: "C:" alone means the drive's current folder.
+  const root = i === 0 || /^[a-zA-Z]:$/.test(trimmed.slice(0, i));
+  return trimmed.slice(0, root ? i + 1 : i);
+}
+
 /**
  * Last segment of a path, handling both separators so it is correct on a
  * Windows path read on Linux and vice versa. Trailing separators are

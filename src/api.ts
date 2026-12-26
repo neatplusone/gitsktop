@@ -301,15 +301,16 @@ export const api = {
   /// treated as a no-op on the Rust side.
   deletePathToTrash: (path: string): Promise<void> =>
     invoke("delete_path_to_trash", { path }),
-  moveRepoBetweenWorkspaces: (
+  /** All of them or none. Changes membership only, nothing on disk. */
+  moveReposBetweenWorkspaces: (
     fromWorkspaceId: Uuid,
     toWorkspaceId: Uuid,
-    path: string
+    paths: string[]
   ): Promise<void> =>
-    invoke("move_repo_between_workspaces", {
+    invoke("move_repos_between_workspaces", {
       fromWorkspaceId,
       toWorkspaceId,
-      path,
+      paths,
     }),
   /// Repoint stored workspace entries from `oldPath` to `newPath`. Returns
   /// the canonicalized new path (with symlinks resolved) so callers can

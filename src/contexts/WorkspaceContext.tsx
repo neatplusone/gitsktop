@@ -21,10 +21,10 @@ interface WorkspaceContextValue {
   ensureWorkspace: () => Promise<Workspace>;
   addRepoToActiveWorkspace: (path: string) => Promise<void>;
   addRepoToWorkspaceById: (workspaceId: Uuid, path: string) => Promise<void>;
-  moveRepoBetweenWorkspaces: (
+  moveReposBetweenWorkspaces: (
     fromWorkspaceId: Uuid,
     toWorkspaceId: Uuid,
-    path: string
+    paths: string[]
   ) => Promise<void>;
   /// Replace the workspace order with the given full permutation of IDs.
   /// Optimistically updates local state from the backend's returned list.
@@ -173,9 +173,9 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [refresh]
   );
 
-  const moveRepoBetweenWorkspaces = useCallback(
-    async (fromWorkspaceId: Uuid, toWorkspaceId: Uuid, path: string) => {
-      await api.moveRepoBetweenWorkspaces(fromWorkspaceId, toWorkspaceId, path);
+  const moveReposBetweenWorkspaces = useCallback(
+    async (fromWorkspaceId: Uuid, toWorkspaceId: Uuid, paths: string[]) => {
+      await api.moveReposBetweenWorkspaces(fromWorkspaceId, toWorkspaceId, paths);
       await refresh();
     },
     [refresh]
@@ -238,7 +238,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     ensureWorkspace,
     addRepoToActiveWorkspace,
     addRepoToWorkspaceById,
-    moveRepoBetweenWorkspaces,
+    moveReposBetweenWorkspaces,
     reorderWorkspaces,
     reorderRepos,
     relocateActiveRepo,

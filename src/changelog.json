@@ -1,5 +1,13 @@
 [
   {
+    "version": "0.1.42",
+    "date": "2026-12-26",
+    "notes": [
+      "Pick several repositories in the sidebar with Ctrl+click, or a range with Shift+click, then drag them onto another workspace or right-click to move them all at once",
+      "Open folder on the workspace overview shows the workspace's folder in your file manager. It's also in the right-click menu of a workspace icon"
+    ]
+  },
+  {
     "version": "0.1.41",
     "date": "2026-12-25",
     "notes": [

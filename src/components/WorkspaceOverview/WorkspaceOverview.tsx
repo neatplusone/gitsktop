@@ -13,7 +13,8 @@ import { useRepoStatuses } from "../../contexts/RepoStatusesContext";
 import { useRepo } from "../../contexts/RepoContext";
 import { usePreferences } from "../../contexts/PreferencesContext";
 import { useUI } from "../../contexts/UIContext";
-import { findLooseRepos } from "../../utils/workspaceFolder";
+import { findLooseRepos, workspaceDirOnDisk } from "../../utils/workspaceFolder";
+import { useOpenWorkspaceFolder } from "../../hooks/useOpenWorkspaceFolder";
 
 /** Dismissal is per workspace *and* per set of loose repositories, so a new
  *  checkout landing loose in the mixed folder brings the nudge back. Browser
@@ -58,6 +59,7 @@ export function WorkspaceOverview() {
   const { showError } = useToast();
   const { prefs } = usePreferences();
   const { openRepoMove } = useUI();
+  const openWorkspaceFolder = useOpenWorkspaceFolder();
   const [reposBaseDir, setReposBaseDir] = useState<string | null>(null);
   // Bumped on "Not now" so the render re-reads the dismissal from storage.
   const [, setDismissedTick] = useState(0);
@@ -244,6 +246,18 @@ export function WorkspaceOverview() {
         <div className={styles.title}>
           {activeWorkspace.name} — overview
         </div>
+        <button
+          type="button"
+          className={styles.btn}
+          onClick={() => void openWorkspaceFolder(activeWorkspace)}
+          disabled={repos.length === 0}
+          title={
+            workspaceDirOnDisk(activeWorkspace, reposBaseDir) ??
+            "No repositories in this workspace yet"
+          }
+        >
+          Open folder
+        </button>
         <button
           type="button"
           className={styles.btn}

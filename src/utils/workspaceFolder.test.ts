@@ -5,6 +5,7 @@ import {
   folderFromWorkspaceName,
   isInWorkspaceFolder,
   validateWorkspaceFolder,
+  workspaceDirOnDisk,
 } from "./workspaceFolder";
 
 function ws(id: string, paths: string[], folder: string | null = null): Workspace {
@@ -113,5 +114,26 @@ describe("isInWorkspaceFolder", () => {
     expect(isInWorkspaceFolder(`${BASE}/Work/api`, BASE, "Work")).toBe(true);
     expect(isInWorkspaceFolder(`${BASE}/api`, BASE, "Work")).toBe(false);
     expect(isInWorkspaceFolder(`${BASE}/Work/api`, BASE, null)).toBe(false);
+  });
+});
+
+describe("workspaceDirOnDisk", () => {
+  it("is the workspace's own folder once a checkout is in it, nested or not", () => {
+    expect(workspaceDirOnDisk(ws("w", [`${BASE}/Work/app/api`, "/srv/x"], "Work"), BASE)).toBe(
+      `${BASE}/Work`
+    );
+  });
+
+  it("is where the checkouts are when the folder is only a setting so far", () => {
+    expect(workspaceDirOnDisk(ws("w", ["/srv/a", "/srv/b"], "Work"), BASE)).toBe("/srv");
+  });
+
+  it("is the folder holding most checkouts, the first on a tie", () => {
+    expect(workspaceDirOnDisk(ws("w", ["/x/a", "/srv/a", "/srv/b"]), null)).toBe("/srv");
+    expect(workspaceDirOnDisk(ws("w", ["/x/a", "/srv/a"]), null)).toBe("/x");
+  });
+
+  it("is nothing for an empty workspace", () => {
+    expect(workspaceDirOnDisk(ws("w", [], "Work"), BASE)).toBeNull();
   });
 });
